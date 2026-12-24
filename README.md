@@ -7,6 +7,14 @@
 >
 > **This software works ONLY with King Wallet bots. It does not work with any other bot or service.**
 
+## ⬇️ دانلود
+
+### [📦 برای دانلود کلیک کنید — king-wallet-sms.zip](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/releases/latest/download/king-wallet-sms.zip)
+
+بعد از دانلود، روی فایل زیپ راست‌کلیک کنید و **Extract All** (یا «استخراج») را بزنید. همه‌ی فایل‌ها داخل پوشه‌ی `king-wallet-sms` قرار می‌گیرند.
+
+---
+
 ## این برنامه چه کار می‌کند؟
 پیامک‌های واریز بانکی را از گوشی اندروید (یا مودم) می‌خواند، به سرور می‌فرستد و پرداخت مشتری را خودکار با سفارش ربات کینگ ولت تطبیق می‌دهد. نتیجه در ربات تلگرام و داشبورد وب نمایش داده می‌شود.
 
