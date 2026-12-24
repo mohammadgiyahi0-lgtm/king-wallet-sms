@@ -105,4 +105,60 @@ class Ui(private val c: Context) {
         addView(ImageView(c).apply { setImageResource(R.drawable.logo_king); layoutParams = LinearLayout.LayoutParams(dp(56), dp(56)) })
         addView(TextView(c).apply { text = "کینگ ولت پیامک"; textSize = 20f; setTypeface(typeface, Typeface.BOLD); setTextColor(primary); setPadding(dp(12), 0, dp(10), 0) })
     }
+
+    /** ردیف عنوان + توضیح (و برچسب اختیاری)؛ با f قابل لمس می‌شود */
+    fun row(parent: LinearLayout, title: String, sub: String, badge: String? = null, f: (() -> Unit)? = null) = LinearLayout(c).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL
+        setPadding(dp(4), dp(10), dp(4), dp(10)); layoutParams = lp(2, 2)
+        val col = LinearLayout(c).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            addView(text(title, 15f, primary, true))
+            if (sub.isNotEmpty()) addView(text(sub, 13f, null))
+        }
+        addView(col)
+        if (!badge.isNullOrEmpty()) addView(text(badge, 13f, Color.WHITE, true).apply {
+            setPadding(dp(10), dp(4), dp(10), dp(4)); background = round(primary, 12)
+        })
+        if (f != null) {
+            addView(text("›", 22f, primary, true).apply { setPadding(dp(10), 0, dp(4), 0); if (Strings.isRtl(Prefs.lang(c))) scaleX = -1f })
+            isClickable = true; isFocusable = true
+            val tv = android.util.TypedValue(); c.theme.resolveAttribute(android.R.attr.selectableItemBackground, tv, true)
+            if (tv.resourceId != 0) foreground = c.getDrawable(tv.resourceId)
+            setOnClickListener { f() }
+        }
+        parent.addView(this)
+    }
+
+    /** ردیف کارت‌های عددی کوچک: عنوان to مقدار */
+    fun stats(parent: LinearLayout, vararg items: Pair<String, String>) = LinearLayout(c).apply {
+        orientation = LinearLayout.HORIZONTAL; layoutParams = lp(6, 6)
+        items.forEachIndexed { i, (label, value) ->
+            addView(LinearLayout(c).apply {
+                orientation = LinearLayout.VERTICAL; gravity = android.view.Gravity.CENTER
+                background = round(surface, 16).apply { setStroke(dp(1), (gold and 0x00FFFFFF) or 0x80000000.toInt()) }
+                setPadding(dp(10), dp(12), dp(10), dp(12))
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { if (i > 0) marginStart = dp(8) }
+                addView(text(value, 20f, primary, true).apply { gravity = android.view.Gravity.CENTER })
+                addView(text(label, 12f, null).apply { gravity = android.view.Gravity.CENTER })
+            })
+        }
+        parent.addView(this)
+    }
+
+    /** دکمه‌های انتخابی (فیلتر)؛ selected شماره‌ی گزینه‌ی فعال است */
+    fun chips(parent: LinearLayout, labels: List<String>, selected: Int, f: (Int) -> Unit) = android.widget.HorizontalScrollView(c).apply {
+        isHorizontalScrollBarEnabled = false; layoutParams = lp(4, 4)
+        val bar = LinearLayout(c).apply { orientation = LinearLayout.HORIZONTAL }
+        labels.forEachIndexed { i, t ->
+            val on = i == selected
+            bar.addView(text(t, 14f, if (on) Color.WHITE else primary, on).apply {
+                setPadding(dp(14), dp(8), dp(14), dp(8))
+                background = round(if (on) primary else tint, 18)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) }
+                setOnClickListener { f(i) }
+            })
+        }
+        addView(bar); parent.addView(this)
+    }
 }
