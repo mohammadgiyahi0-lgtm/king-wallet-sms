@@ -1,0 +1,17 @@
+name: release
+# با زدن تگ vX.Y.Z: هماهنگی نسخه‌ها را می‌سنجد و Release را با متن همان نسخه‌ی CHANGELOG می‌سازد.
+# ساخت APK جداگانه با build-android روی همین تگ اجرا می‌شود (artifact همان اجراها).
+on: { push: { tags: ["v*"] } }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: نسخه‌ها و تگ یکی باشند
+        run: python3 scripts/release_tools.py check --tag "$GITHUB_REF_NAME"
+      - name: ساخت Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 scripts/release_tools.py notes "${GITHUB_REF_NAME#v}" > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "KING SMS CONNECT $GITHUB_REF_NAME" --notes-file notes.md

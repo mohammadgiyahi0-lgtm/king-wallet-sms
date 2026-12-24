@@ -1,0 +1,24 @@
+# رازها و فایل‌های محلی — هرگز commit نشوند
+.env
+client_android/keystore.properties
+*.jks
+backups/
+# ساخت
+client_android/.gradle/
+client_android/build/
+client_android/app/build/
+client_android/local.properties
+__pycache__/
+dist/
+build/
+*.spec
+node_modules/
+*.apk
+*.aab
+supabase/.temp/
+.DS_Store
+.idea/
+*.log
+
+# مدیران اولیه‌ی پنل (هش و شماره)
+supabase/seed_admins.sql

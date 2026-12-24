@@ -1,0 +1,24 @@
+name: build-android
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: build (release if signing secrets set, else debug)
+        working-directory: client_android
+        env:
+          KS_KEYSTORE_B64: ${{ secrets.KS_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_KEYSTORE_B64" ]; then
+            echo "$KS_KEYSTORE_B64" | base64 -d > release.jks
+            echo "::notice::signing secrets found; configure signingConfig in build.gradle.kts to use release.jks"
+          fi
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: client_android/app/build/outputs/apk/**/*.apk }

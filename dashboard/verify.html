@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>استعلام رسید پرداخت</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; font: 16px/1.8 Tahoma, "Vazirmatn", sans-serif; background: radial-gradient(circle at 50% 0%, #1d1608, #07070a 60%); color: #f3ecd6; }
+  main { width: min(440px, 100%); background: #121216; border: 1px solid #6b5416; border-radius: 22px; padding: 26px 22px; text-align: center; box-shadow: 0 10px 40px rgba(212,175,55,.15); }
+  img { border-radius: 18px; }
+  h1 { margin: 10px 0 4px; font-size: 20px; color: #f4d675; }
+  .brand { color: #a99c76; font-size: 14px; }
+  .badge { display: inline-block; margin: 14px 0 6px; padding: 8px 18px; border-radius: 99px; font-weight: 700; }
+  .ok { background: #0f2a1a; color: #4ade80; } .bad { background: #3a1616; color: #f87171; } .wait { background: #2f2408; color: #fbbf24; }
+  .amt { font-size: 28px; font-weight: 700; color: #d4af37; margin: 6px 0 14px; }
+  dl { margin: 0; text-align: right; } .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 2px; border-top: 1px solid #2f2810; }
+  dt { color: #a99c76; } dd { margin: 0; font-weight: 600; }
+  .foot { margin-top: 16px; font-size: 12px; color: #a99c76; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" width="84" height="84" alt="">
+  <h1>استعلام رسید پرداخت</h1>
+  <div class="brand" id="brand">کینگ ولت پیامک</div>
+  <div id="out" role="status" aria-live="polite"><span class="badge wait">در حال بررسی…</span></div>
+  <p class="foot">این صفحه فقط اصالت رسید را تأیید می‌کند و شماره کارت یا اطلاعات شخصی نشان نمی‌دهد.</p>
+</main>
+<script>
+const FN = "https://YOUR-PROJECT.supabase.co/functions/v1/king-sms-server";
+(async () => {
+  const out = document.getElementById("out"), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  const badge = (c, t) => { out.replaceChildren(el("span", "badge " + c, t)); };
+  const t = new URLSearchParams(location.search).get("t") || "";
+  if (!t) return badge("bad", "❌ لینک رسید ناقص است");
+  try {
+    const j = await (await fetch(FN + "/verify?t=" + encodeURIComponent(t), { cache: "no-store", referrerPolicy: "no-referrer" })).json();
+    if (!j.valid) return badge("bad", "❌ این رسید معتبر نیست یا تأیید نشده");
+    if (j.brand) document.getElementById("brand").textContent = j.brand;
+    const d = new Date(j.at), tz = { timeZone: "Asia/Tehran" };
+    const dl = el("dl"), row = (k, v) => { const r = el("div", "row"); r.append(el("dt", "", k), el("dd", "", v)); dl.append(r); };
+    if (j.shop) row("فروشگاه", j.shop);
+    row("تاریخ", d.toLocaleDateString("fa-IR", { ...tz, year: "numeric", month: "2-digit", day: "2-digit" }));
+    row("ساعت", d.toLocaleTimeString("fa-IR", { ...tz, hour: "2-digit", minute: "2-digit" }));
+    row("کد پیگیری", j.short_id);
+    out.replaceChildren(el("span", "badge ok", "✅ این پرداخت تأیید شده است"), el("div", "amt", Number(j.amount).toLocaleString("fa-IR") + " ریال"), dl);
+  } catch { badge("wait", "⚠️ اتصال برقرار نشد؛ کمی بعد دوباره تلاش کنید"); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: secret scan
+        run: bash scripts/check_secrets.sh
+      - uses: denoland/setup-deno@v1
+        with: { deno-version: v1.x }
+      - name: server unit tests
+        run: deno test supabase/functions/king-sms-server/
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: server integration + dashboard UI tests
+        run: |
+          npm i --no-save typescript playwright
+          npx playwright install --with-deps chromium
+          node tests/integration.cjs
+          node tests/dashboard_ui.cjs
+      - name: offline workshop + go_online + release tools
+        run: |
+          node scripts/workshop.cjs --check
+          node tests/verify_ui.cjs
+          bash tests/go_online_test.sh
+          python3 tests/test_release_tools.py
+          python3 scripts/release_tools.py check
+      - name: shell syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: unit tests
+        working-directory: client_android
+        run: ./gradlew testDebugUnitTest

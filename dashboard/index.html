@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>کینگ ولت پیامک — داشبورد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f8;--card:#fff;--tx:#1b2433;--mut:#6b778c;--bd:#e1e7f0;--pri:#2563eb;--pri2:#1d4ed8;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--sh:0 4px 18px rgba(30,50,90,.08);--r:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#151e30;--tx:#e8edf5;--mut:#93a0b5;--bd:#26324a;--pri:#4f8cff;--pri2:#3b79ee;--ok:#4ade80;--okbg:#12301f;--warn:#fbbf24;--warnbg:#38290a;--bad:#f87171;--badbg:#3a1616;--sh:0 4px 18px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#151e30;--tx:#e8edf5;--mut:#93a0b5;--bd:#26324a;--pri:#4f8cff;--pri2:#3b79ee;--ok:#4ade80;--okbg:#12301f;--warn:#fbbf24;--warnbg:#38290a;--bad:#f87171;--badbg:#3a1616;--sh:0 4px 18px rgba(0,0,0,.35)}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.8 "Vazirmatn",Tahoma,sans-serif}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 22px;background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#3b82f6);color:#fff;position:sticky;top:0;z-index:5;flex-wrap:wrap;box-shadow:0 4px 16px rgba(37,99,235,.25)}
+h1{font-size:17px;margin:0;font-weight:700}h3{margin:6px 0 12px}
+.hdr-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header .tag{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.28)}
+header button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none}header button:hover{background:rgba(255,255,255,.28)}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:18px 22px 6px}
+main{padding:6px 22px 48px;max-width:1280px;margin:0 auto}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+button{cursor:pointer;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--pri);box-shadow:0 4px 12px rgba(37,99,235,.15)}
+button:active:not(:disabled){transform:none}button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button.pri:hover:not(:disabled){background:var(--pri2)}
+nav button{border-radius:999px;padding:8px 18px}nav button.on{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+button.bad{color:var(--bad);border-color:var(--badbg);background:var(--badbg)}button.bad:hover:not(:disabled){border-color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border-top:3px solid var(--pri)}
+.card.warn{border-top-color:var(--warn)}.card.bad{border-top-color:var(--bad)}.card.ok{border-top-color:var(--ok)}
+.card b{display:block;font-size:26px;margin-top:2px}.card span{color:var(--mut)}.card .ic{font-size:22px;margin-inline-end:6px}
+.bar input:not([type]){flex:1 1 230px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:700;font-size:12.5px;background:rgba(120,140,180,.08)}tbody tr:nth-child(even){background:rgba(120,140,180,.05)}tbody tr:hover{background:rgba(37,99,235,.07)}tbody tr:last-child td{border-bottom:0}
+td button{margin:3px 5px;padding:6px 14px;font-size:13px}td button:first-child{margin-inline-start:0}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;border:1px solid var(--bd);font-size:12.5px;font-weight:600;background:rgba(120,140,180,.1)}
+.tag.confirmed,.tag.online{color:var(--ok);background:var(--okbg);border-color:transparent}
+.tag.needs_review,.tag.error,.tag.pending{color:var(--warn);background:var(--warnbg);border-color:transparent}
+.tag.rejected,.tag.offline,.tag.cancelled,.tag.expired{color:var(--bad);background:var(--badbg);border-color:transparent}
+code{background:rgba(120,140,180,.14);padding:1px 7px;border-radius:6px;font-size:12.5px}
+#login,#plogin{max-width:380px;margin:11vh auto;background:var(--card);padding:30px 28px;border-radius:20px;border:1px solid var(--bd);display:grid;gap:14px;box-shadow:0 18px 50px rgba(30,50,90,.18);border-top:4px solid var(--pri)}
+#login h1,#plogin h1{font-size:20px;text-align:center}#login input,#plogin input{width:100%}#login button,#plogin button{padding:11px}
+.hide{display:none!important}#msg{color:var(--bad);min-height:1.5em;text-align:center}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:24px 26px;max-width:min(92vw,820px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,18,35,.55);backdrop-filter:blur(2px)}dialog p:last-child{margin-bottom:0}dialog .tag{margin:0 4px}
+small{color:var(--mut)}label{display:inline-flex;align-items:center;gap:8px}input[type=checkbox]{width:18px;height:18px;padding:0}
+pre{background:rgba(120,140,180,.12);padding:12px 14px;border-radius:10px;overflow:auto}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{margin:0!important}td:has(.acts){white-space:normal;min-width:250px}
+td small{display:inline-block;max-width:230px;white-space:normal;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--bd);border-radius:12px;background:rgba(120,140,180,.06)}
+.chip b{display:inline;font-size:16px;margin:0}.card.sm b{font-size:15px;line-height:1.6}
+.pre-btns{display:inline-flex;gap:6px;flex-wrap:wrap}.pre-btns button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tag.warn{color:var(--warn);background:var(--warnbg);border-color:transparent}.tag.bad{color:var(--bad);background:var(--badbg);border-color:transparent}.tag.ok{color:var(--ok);background:var(--okbg);border-color:transparent}
+/* ===== تم شب: شب (مشکی/طلایی) و طلایی ===== */
+:root[data-theme="night"]{color-scheme:dark;--bg:#07070a;--card:#121216;--tx:#f3ecd6;--mut:#a99c76;--bd:#2f2810;--pri:#d4af37;--pri2:#e8c75a;--ok:#4ade80;--okbg:#0f2a1a;--warn:#fbbf24;--warnbg:#2f2408;--bad:#f87171;--badbg:#3a1616;--sh:0 4px 18px rgba(0,0,0,.65);--wm:.08}
+:root[data-theme="gold"]{color-scheme:light;--bg:#fbf6e6;--card:#fffdf6;--tx:#2b2308;--mut:#7a6a35;--bd:#ecdca4;--pri:#a87806;--pri2:#8a6205;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--sh:0 4px 18px rgba(120,90,10,.12);--wm:.1}
+:root[data-theme="dark"]{--wm:.05}
+:root[data-theme="night"] header{background:linear-gradient(135deg,#000,#17120a 55%,#2b210a);color:#f4d675;border-bottom:1px solid #6b5416;box-shadow:0 4px 22px rgba(212,175,55,.18)}
+:root[data-theme="night"] header button,:root[data-theme="night"] header .tag{color:#f4d675;border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.1)}
+:root[data-theme="night"] header button:hover{background:rgba(212,175,55,.25)}
+:root[data-theme="gold"] header{background:linear-gradient(135deg,#8a6205,#c9a227 55%,#ecd070);color:#1d1400;box-shadow:0 4px 18px rgba(168,120,6,.3)}
+:root[data-theme="gold"] header button,:root[data-theme="gold"] header .tag{color:#1d1400;border-color:rgba(29,20,0,.3);background:rgba(255,255,255,.35)}
+:root[data-theme="night"] button.pri,:root[data-theme="night"] nav button.on{color:#1a1400}
+:root[data-theme="night"] button:hover:not(:disabled),:root[data-theme="night"] input:focus,:root[data-theme="night"] select:focus{box-shadow:0 4px 14px rgba(212,175,55,.2)}
+:root[data-theme="night"] nav button.on,:root[data-theme="gold"] nav button.on{box-shadow:0 4px 14px rgba(212,175,55,.35)}
+nav,main,#login,#plogin{position:relative;z-index:1}
+h1{display:flex;align-items:center;gap:2px}.lg{display:flex;justify-content:center}
+@keyframes flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg) scaleY(.9)}}
+@keyframes flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg) scaleY(.9)}}
+/* ===== جستجو/گفتگو/مقایسه ===== */
+.th{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:14px;align-items:start}@media (max-width:760px){.th{grid-template-columns:1fr}}
+.tl{max-height:70vh;overflow:auto}.tl button{display:block;width:100%;text-align:start;margin-bottom:6px}.tl button.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto;padding:4px}.bub{background:var(--card);border:1px solid var(--bd);border-radius:14px 14px 14px 4px;padding:8px 12px;max-width:min(560px,92%);align-self:flex-start;box-shadow:var(--sh)}
+.bub pre,.msgtxt{white-space:pre-wrap;word-break:break-word;margin:4px 0;font:inherit}.bub small{color:var(--mut)}mark{background:var(--pri);color:#1a1400;border-radius:4px;padding:0 2px}
+.bar2{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;min-width:70px}.bar2 i{display:block;height:100%;background:var(--pri)}
+.privbtn.on{outline:2px solid var(--pri)}
+/* ===== رادار پشتیبانی ===== */
+.dv small{display:block;line-height:1.7;margin-top:4px}.card.sm b{font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-inline-end:6px;animation:pulse 1.8s infinite}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+tr.blink{animation:blink 1.1s ease-in-out infinite}@keyframes blink{0%,100%{background:transparent}50%{background:rgba(239,68,68,.3)}}
+.jr{display:inline-flex;gap:5px;align-items:center}.jr i{font-style:normal;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--bd);color:var(--mut)}
+.jr i.y{color:var(--ok);background:var(--okbg);border-color:transparent}.jr i.x{color:var(--bad);background:var(--badbg);border-color:transparent}.jr i.w{color:var(--warn);background:var(--warnbg);border-color:transparent}
+#cm{width:min(520px,80vw);min-height:150px;direction:rtl}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}tr.blink{animation:none;background:rgba(239,68,68,.18)}}
+@media (max-width:640px){
+  header{position:static;padding:10px 14px}.hdr-actions{gap:6px}#who{display:none}header button{padding:6px 12px}
+  nav{flex-wrap:nowrap;overflow-x:auto;padding:12px 12px 8px;-webkit-overflow-scrolling:touch}nav button{flex:0 0 auto;padding:7px 14px;font-size:13px}
+  main{padding-inline:12px}.cards{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:14px}.card b{font-size:20px}
+  .bar{gap:10px}.bar input,.bar select{flex:1 1 140px;min-width:0}.bar button{flex:1 1 auto}th,td{padding:10px 12px}
+}
+@media print{header,nav,.bar,button{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<!-- تنظیمات: آدرس پروژه و کلید anon را وارد کنید (کلید anon عمومی است؛ دسترسی‌ها در سرور کنترل می‌شود) -->
+<script>window.CFG={SUPABASE_URL:"https://YOUR-PROJECT.supabase.co",SUPABASE_ANON_KEY:"YOUR-ANON-KEY"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<form id="plogin" class="login hide" autocomplete="off">
+  <div class="lg"><i data-logo="96" data-flap></i></div><h1 style="justify-content:center">کینگ ولت پیامک</h1><small style="text-align:center">ورود مدیران پنل</small>
+  <div id="pl1"><input id="pl_phone" type="tel" inputmode="tel" placeholder="شماره موبایل مدیر (مثلاً 0912…)" autocomplete="username" dir="ltr" required><button class="pri" id="pl_next" type="button" style="width:100%;margin-top:10px">ادامه</button></div>
+  <div id="pl2" class="hide"><small id="pl_who" style="display:block;text-align:center;margin-bottom:8px"></small><input id="pl_code" type="password" placeholder="کد مدیر (AD-XXXX-XXXX-XXXX)" autocomplete="current-password" dir="ltr"><button class="pri" id="pl_go" type="submit" style="width:100%;margin-top:10px">ورود</button><button id="pl_back" type="button" style="width:100%;margin-top:6px">تغییر شماره</button></div>
+  <div id="pl_msg" style="color:var(--bad);min-height:1.4em;text-align:center"></div>
+  <a href="#" id="to_email" style="text-align:center;font-size:12px">ورود با ایمیل (روش قدیمی)</a>
+</form>
+<form id="login" class="login hide">
+  <div class="lg"><i data-logo="96" data-flap></i></div><h1 style="justify-content:center">کینگ ولت پیامک</h1><small style="text-align:center">ورود به داشبورد مدیریت</small>
+  <input id="em" type="email" placeholder="ایمیل" autocomplete="username" required>
+  <input id="pw" type="password" placeholder="رمز عبور" autocomplete="current-password" required>
+  <button class="pri">ورود</button><div id="msg"></div><a href="#" id="to_phone" style="text-align:center;font-size:12px">ورود با شماره موبایل</a>
+</form>
+
+<div id="app" class="hide">
+<header><h1><i data-logo="34" data-flap class="hl"></i>کینگ ولت پیامک</h1><div class="hdr-actions"><span id="conn" class="tag">…</span><span id="who" class="tag"></span><button id="priv" class="privbtn" title="حالت نمایش مخفی: مبلغ‌ها پنهان می‌شوند (برای وقتی کسی کنار شماست)">👁</button><button id="sound" title="اعلان صوتی: پرداخت تأییدشده، مبلغ بزرگ و پیامک نیازمند بررسی">🔕</button><button id="theme" title="تغییر تم روشن/تاریک">🌓</button><button id="out">خروج</button></div></header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<footer id="support" class="card" style="margin:16px"><h3>🛟 پشتیبانی و ارتباط با مدیریت</h3><div class="bar" style="flex-wrap:wrap;gap:8px"><a class="tag" href="https://t.me/Kingadminvpnn" target="_blank" rel="noopener noreferrer" dir="ltr" title="پشتیبانی و ارتباط با مدیریت">👤 پشتیبانی و ارتباط با مدیریت — @Kingadminvpnn</a><a class="tag" href="https://t.me/Kingvppnbot" target="_blank" rel="noopener noreferrer" dir="ltr" title="ربات فروش کانفیگ">🤖 ربات فروش کانفیگ — @Kingvppnbot</a><a class="tag" href="https://t.me/kingvppnn" target="_blank" rel="noopener noreferrer" dir="ltr" title="کانال اطلاعیه‌ها">📢 کانال اطلاعیه‌ها — @kingvppnn</a><a class="tag" href="https://t.me/KINGRobattbot" target="_blank" rel="noopener noreferrer" dir="ltr" title="ربات فروش کانفیگ برای همه">🎁 ربات فروش کانفیگ برای همه — @KINGRobattbot</a></div><small>🚀 تست رایگان ۳ روزه</small></footer>
+</div>
+<dialog id="dlg"></dialog>
+<dialog id="sdlg"></dialog>
+
+<script>
+const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+const API = CFG.SUPABASE_URL + "/functions/v1/king-sms-server";
+const $ = (s) => document.querySelector(s);
+// نشست مدیر پنل (شماره + کد مدیر): فقط در sessionStorage همین تب؛ با بستن تب پاک می‌شود
+let PTOK = null, PANEL = false;
+try { PTOK = sessionStorage.getItem("king_ptok"); } catch {}
+const setPtok = (t) => { PTOK = t || null; try { t ? sessionStorage.setItem("king_ptok", t) : sessionStorage.removeItem("king_ptok"); } catch {} };
+const tok = async () => PTOK ?? (await sb.auth.getSession()).data.session?.access_token ?? "";
+    const HEALTH_FA = { no_net: "اینترنت ندارد", no_sms_perm: "دسترسی پیامک قطع", battery_critical: "باتری تقریباً خالی", battery_low: "باتری کم", battery_opt: "بهینه‌ساز باتری فعال", no_notif_perm: "دسترسی اعلان بسته" };
+    function healthCell(r) { // نگهبان سلامت: وضعیت و علت‌ها از heartbeat
+      const h = r.health, st = r.health_status ?? "unknown"; if (!h || st === "unknown") return "—";
+      const why = []; if (h.sms_perm === false) why.push("no_sms_perm"); if (h.net === false) why.push("no_net");
+      if (h.battery != null && h.charging !== true) { if (h.battery <= 5) why.push("battery_critical"); else if (h.battery <= 15) why.push("battery_low"); }
+      if (h.battery_opt === true) why.push("battery_opt"); if (h.notif_perm === false) why.push("no_notif_perm");
+      const icon = st === "ok" ? "🟢" : st === "warn" ? "🟡" : "🔴";
+      return `<span class="hs-${esc(st)}">${icon} ${st === "ok" ? "سالم" : esc(why.map((k) => HEALTH_FA[k] ?? k).join("، "))}</span>${h.battery != null ? `<br><small>🔋 ${esc(String(h.battery))}٪</small>` : ""}`;
+    }
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let PRIV = false; try { PRIV = localStorage.getItem("king_priv") === "1"; } catch {}
+const moneyRaw = (n) => n == null ? "—" : Number(n).toLocaleString("fa-IR") + " ریال";
+const money = (n) => n == null ? "—" : PRIV ? "••••• ریال" : moneyRaw(n); // حالت نمایش مخفی
+const when = (d) => d ? new Date(d).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" }) : "—";
+const ST = { received: "دریافت‌شده", recorded: "ثبت‌شده در سرور", needs_review: "نیازمند بررسی دستی", confirmed: "تأیید نهایی", rejected: "ردشده", duplicate: "تکراری", error: "خطا", pending: "در انتظار", cancelled: "لغوشده", expired: "منقضی" };
+const RES = { trust_review: "مشتری پرخطر", trust_limit: "بالاتر از سقف هوشمند", matched: "تطبیق خودکار", manual: "تأیید دستی", unmatched: "بدون سفارش", ambiguous_orders: "چند سفارش هم‌مبلغ", card_mismatch: "کارت نامنطبق", suspicious: "🚨 مشکوک/جعلی", card_unverifiable: "کارت قابل‌تشخیص نیست", balance_check_failed: "کنترل مانده ناموفق", order_cancelled: "سفارش لغوشده", order_expired: "سفارش منقضی", possible_duplicate_payment: "احتمال پرداخت تکراری", order_not_pending: "سفارش در انتظار نیست", unparsed: "پیامک قابل‌تفسیر نیست", not_credit: "واریز نیست", duplicate: "تکراری", manual_reject: "ردشده دستی", amount_over_limit: "مبلغ بیش از سقف خودکار", overpaid: "واریز بیش از مبلغ سفارش" };
+const tag = (v, map = ST) => `<span class="tag ${esc(v)}">${esc(map[v] ?? v ?? "—")}</span>`;
+let ROLE = "viewer", TAB = "overview", TIMER;
+
+let STEPTOK = null, STEPEXP = 0, STEPP = null; // توکن Step-up (فقط در حافظه؛ ۱۰ دقیقه)
+function askStepup(mfa) { // تأیید مجدد هویت برای عملیات حساس (رمز عبور + در صورت فعال بودن، کد TOTP)
+  if (STEPP) return STEPP;
+  STEPP = new Promise((res, rej) => {
+    const d = $("#sdlg");
+    d.innerHTML = `<h3>🔐 تأیید مجدد هویت</h3><p>این عملیات حساس است؛ ${PANEL ? "کد مدیر" : "رمز عبور"}${mfa ? " و کد ۶رقمی برنامه‌ی احراز هویت" : ""} را وارد کنید.</p>
+      <div class="bar"><input id="sp_pw" type="password" placeholder="${PANEL ? "کد مدیر" : "رمز عبور"}" autocomplete="current-password">${mfa ? `<input id="sp_cd" inputmode="numeric" maxlength="6" placeholder="کد ۶رقمی" autocomplete="one-time-code" style="width:120px;direction:ltr">` : ""}</div>
+      <div id="sp_er" style="color:var(--bad);min-height:1.5em"></div><div class="bar"><button class="pri" id="sp_ok">تأیید</button><button id="sp_no">انصراف</button></div>`;
+    let done = false; const fin = (f) => { if (done) return; done = true; STEPP = null; d.close(); f(); };
+    d.oncancel = () => fin(() => rej(new Error("stepup_cancelled")));
+    $("#sp_no").onclick = () => fin(() => rej(new Error("stepup_cancelled")));
+    $("#sp_ok").onclick = async () => {
+      try {
+        const j = await rawApi("/admin/stepup", { password: $("#sp_pw").value, code: $("#sp_cd")?.value || undefined });
+        STEPTOK = j.token; STEPEXP = Date.now() + (j.expires_in - 15) * 1000; fin(res);
+      } catch (e) { $("#sp_er").textContent = e.message === "bad_credentials" ? (PANEL ? "کد مدیر اشتباه است." : "رمز عبور اشتباه است.") : e.message === "bad_code" ? "کد اشتباه است." : e.message === "rate_limited" ? "تلاش بیش از حد؛ کمی بعد دوباره امتحان کنید." : "خطا: " + e.message; }
+    };
+    d.showModal(); $("#sp_pw").focus();
+  });
+  return STEPP;
+}
+async function rawApi(path, body) {
+  const h = { "content-type": "application/json", authorization: "Bearer " + (await tok()) };
+  if (STEPTOK && Date.now() < STEPEXP) h["x-stepup"] = STEPTOK;
+  const r = await fetch(API + path, { method: body ? "POST" : "GET", headers: h, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  $("#conn").textContent = r.ok ? "🟢 متصل به سرور" : "🔴 خطا";
+  if (!r.ok) { const e = new Error(j.error || r.status); e.data = j; throw e; }
+  return j;
+}
+/** خروجی کامل CSV از سرور (بدون محدودیت صفحه‌ی بارگذاری‌شده؛ بدون متن خام پیامک). */
+async function serverExport(kind, params = {}) {
+  const q = new URLSearchParams({ kind, ...Object.fromEntries(Object.entries(params).filter(([, v]) => v)) });
+  const r = await fetch(API + "/admin/export?" + q, { headers: { authorization: "Bearer " + (await tok()) } });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error === "rate_limited" ? "تعداد خروجی در ساعت بیش از حد است؛ کمی بعد دوباره." : j.error === "forbidden" ? "فقط مدیران." : (j.error || r.status)); }
+  const name = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "")?.[1] || `king-sms-${kind}.csv`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = name; a.click();
+  if (r.headers.get("x-truncated") === "1") alert("خروجی به سقف ۵۰٬۰۰۰ ردیف رسید؛ بازه یا فیلتر را کوچک‌تر کنید.");
+}
+const nextDay = (d) => d ? new Date(Date.parse(d + "T00:00:00Z") + 86400e3).toISOString().slice(0, 10) : "";
+async function api(path, body) {
+  try { return await rawApi(path, body); }
+  catch (e) {
+    if (e.message !== "stepup_required") throw e;
+    await askStepup(!!e.data?.mfa); // اگر انصراف دهد خطای stepup_cancelled پرتاب می‌شود
+    return rawApi(path, body);
+  }
+}
+function table(cols, rows) {
+  if (!rows?.length) return `<div class="card">موردی یافت نشد.</div>`;
+  return `<div class="wrap"><table><thead><tr>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function csv(name, cols, rows) {
+  const t = [cols.map((c) => c[0]).join(",")].concat(rows.map((r) => cols.map((c) => `"${String(c[2] ? c[2](r) : c[1](r)).replace(/<[^>]+>/g, "").replace(/"/g, '""')}"`).join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t.join("\n")], { type: "text/csv" })); a.download = name + ".csv"; a.click();
+}
+const smsCols = [["شناسه", (r) => `<code>${r.short_id}</code>`, (r) => r.short_id], ["زمان", (r) => when(r.received_at)], ["فرستنده", (r) => esc(r.sender) + (r.sim_slot ? ` <span class="tag">📶 سیم ${r.sim_slot}</span>` : ""), (r) => r.sender + (r.sim_slot ? " sim" + r.sim_slot : "")], ["مبلغ", (r) => money(r.parsed_amount)], ["کارت", (r) => r.parsed_card_last4 ? "…" + r.parsed_card_last4 : "—"], ["منبع", (r) => esc(r.source + (r.source_ref ? " / " + r.source_ref : ""))], ["وضعیت", (r) => tag(r.status)], ["نتیجه تطبیق", (r) => tag(r.match_result, RES)]];
+
+
+// ---------- مدیریت فروشگاه‌ها، امنیت (MFA)، نگهداری داده، به‌روزرسانی کلاینت‌ها (تنظیمات) ----------
+const ERRS = { name_taken: "این نام قبلاً استفاده شده است.", last_shop: "آخرین فروشگاه قابل حذف نیست.", confirm_mismatch: "نام فروشگاه دقیقاً مطابق نبود.", no_webhook: "برای این فروشگاه وب‌هوکی تعریف نشده است.",
+  invalid_url: "آدرس نامعتبر است.", https_required: "فقط https مجاز است.", credentials_not_allowed: "آدرس نباید نام‌کاربری/رمز داشته باشد.", ip_literal_not_allowed: "آدرس IP مجاز نیست؛ نام دامنه بدهید.",
+  private_host: "آدرس داخلی/خصوصی مجاز نیست.", bad_credentials: "رمز عبور اشتباه است.", bad_code: "کد اشتباه است.", rate_limited: "تلاش بیش از حد؛ کمی بعد دوباره امتحان کنید.",
+  already_enabled: "احراز هویت دومرحله‌ای از قبل فعال است.", no_pending_setup: "ابتدا «شروع فعال‌سازی» را بزنید.", mfa_required_by_policy: "سیاست «الزام MFA» روشن است؛ ابتدا آن را خاموش کنید.",
+  forbidden: "این کار فقط برای مدیر کل مجاز است.", bad_request: "مقدار واردشده معتبر نیست.", mfa_enrollment_required: "ابتدا احراز هویت دومرحله‌ای را فعال کنید." };
+const errText = (e) => ERRS[e.message] ?? e.message;
+/** اجرای یک عملیات با نمایش خطای فارسی؛ انصراف از تأیید هویت بی‌صدا رد می‌شود. */
+async function guarded(fn) { try { return await fn(); } catch (e) { if (e.message !== "stepup_cancelled") alert("خطا: " + errText(e)); return null; } }
+/** نمایش «فقط یک‌بار» برای کلید/secret */
+function showOnce(el, title, value) {
+  el.innerHTML = `<div class="card" style="border:2px solid var(--warn,#d97706)"><b>${esc(title)}</b><br><small>این مقدار فقط همین یک‌بار نمایش داده می‌شود؛ همین حالا آن را در جای امن ذخیره کنید.</small>
+    <div class="bar"><code dir="ltr" style="user-select:all;word-break:break-all">${esc(value)}</code><button id="cpv">کپی</button></div></div>`;
+  $("#cpv").onclick = async () => { try { await navigator.clipboard.writeText(value); $("#cpv").textContent = "کپی شد ✓"; } catch { alert("کپی خودکار ممکن نشد؛ متن را دستی انتخاب کنید."); } };
+}
+async function renderShops(S, owner) {
+  const el = $("#shp"); if (!el) return;
+  const items = (await api("/admin/shops")).items;
+  const gk = S.allow_global_orders_key?.value !== false;
+  const btn = (act, id, label, cls = "") => `<button class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+  const cols = [["نام", (r) => esc(r.name)], ["وضعیت", (r) => r.is_active ? tag("confirmed", { confirmed: "فعال" }) : tag("rejected", { rejected: "غیرفعال" })],
+    ["وب‌هوک", (r) => r.webhook_url ? `<code dir="ltr">${esc(r.webhook_url)}</code>` : "—"],
+    ["ربات", (r) => r.bot_username ? `<code dir="ltr">@${esc(r.bot_username)}</code>` : "<small>—</small>"],
+    ["فروش", (r) => { const m = r.sales_mode ?? "auto"; return `${r.sales_paused ? '<span class="tag bad">⏸ متوقف</span>' : '<span class="tag ok">🟢 باز</span>'}${r.sales_pause_reason === "no_healthy_device" ? "<br><small>گوشی سالم نیست</small>" : ""}${owner ? `<br><select data-sales="${esc(r.id)}"><option value="auto" ${m === "auto" ? "selected" : ""}>خودکار</option><option value="open" ${m === "open" ? "selected" : ""}>همیشه باز</option><option value="paused" ${m === "paused" ? "selected" : ""}>متوقف دستی</option></select>` : ""}`; }],
+    ["ارسال پیامک به ربات", (r) => r.webhook_url ? (r.forward_sms === false ? "<small>خاموش</small>" : "✔" + (r.forward_body ? " <small>با متن خام</small>" : "")) : "<small>بدون وب‌هوک</small>"],
+    ["کلید API", (r) => r.has_api_key ? `<code dir="ltr">${esc(r.api_key_prefix ?? "")}…</code> <small>${when(r.api_key_created_at)}</small>` : "<small>ندارد</small>"],
+    ["", (r) => owner ? [btn("rename", r.id, "نام"), btn("toggle", r.id, r.is_active ? "غیرفعال" : "فعال"), btn("hook", r.id, "وب‌هوک"), btn("bot", r.id, "نام ربات"), btn("fwd", r.id, r.forward_sms === false ? "روشن‌کردن ارسال پیامک" : "خاموش‌کردن ارسال پیامک"), r.webhook_url && r.forward_sms !== false ? btn("fwdbody", r.id, r.forward_body ? "حذف متن خام" : "ارسال متن خام") : "",
+        r.webhook_url ? btn("rotsec", r.id, "چرخش secret") + btn("testhook", r.id, "تست وب‌هوک") : "", btn("rotkey", r.id, r.has_api_key ? "چرخش کلید API" : "ساخت کلید API"),
+        r.has_api_key ? btn("revkey", r.id, "ابطال کلید", "bad") : "", btn("del", r.id, "حذف", "bad")].join(" ") : ""]];
+  el.innerHTML = `<div class="card"><h3>فروشگاه‌ها</h3>` + table(cols, items) + `<div id="shk"></div>` +
+    (owner ? `<h4>فروشگاه جدید</h4><div class="bar"><input id="sn" placeholder="نام فروشگاه"><input id="sh" dir="ltr" placeholder="آدرس وب‌هوک https (اختیاری)"><button class="pri" id="sadd">➕ ساخت</button></div>
+      <hr style="border:0;border-top:1px solid var(--bd);margin:12px 0">
+      <label><input type="checkbox" id="gk" ${gk ? "checked" : ""}> کلید سراسری <code>ORDERS_API_KEY</code> هنوز پذیرفته شود (سازگاری با سیستم‌های قدیمی)</label>
+      <div class="bar"><button id="gks">ذخیره</button></div>
+      <label><input type="checkbox" id="rba" ${S.require_bot_activation?.value !== false ? "checked" : ""}> <b>قفل فعال‌سازی:</b> برنامه‌ها فقط با «کد فعال‌سازی» ساخته‌شده توسط ربات (یا مدیر) فعال شوند</label>
+      <div class="bar"><button id="rbas">ذخیره‌ی قفل</button></div>
+      <hr style="border:0;border-top:1px solid var(--bd);margin:12px 0">
+      <h4>💾 پشتیبان‌گیری و بازگردانی پیکربندی</h4>
+      <div class="bar"><button id="bkd">دانلود پشتیبان</button><label class="tag" style="cursor:pointer">بازگردانی از فایل… <input id="bkf" type="file" accept="application/json,.json" hidden></label></div>
+      <small>فقط تنظیمات، فروشگاه‌ها (بدون وب‌هوک/کلید) و فرستنده‌های مجاز. هیچ رازی (کلید API، secret، توکن، کد مدیر) در فایل نیست؛ آدرس و secret وب‌هوک و کلید API را بعد از بازگردانی دوباره تنظیم کنید. هر دو کار Step-up می‌خواهند.</small>` : "") +
+    `<small>کلید API هر فروشگاه فقط به سفارش‌های همان فروشگاه دسترسی دارد (هدر <code>x-api-key</code>). پس از تعریف کلید برای همه‌ی فروشگاه‌ها، کلید سراسری را خاموش کنید. وب‌هوک: نتیجه‌ی پرداخت (تأییدشده/لغو/منقضی) با امضا به سیستم فروشگاه اعلام می‌شود.</small></div>`;
+  const shk = $("#shk"), draw = () => renderShops(S, owner);
+  if (!owner) return;
+  $("#sadd").onclick = () => guarded(async () => {
+    const r = await api("/admin/shops", { name: $("#sn").value, webhook_url: $("#sh").value.trim() || undefined });
+    await draw(); if (r.webhook_secret) showOnce($("#shk"), "secret وب‌هوک فروشگاه «" + r.shop.name + "»", r.webhook_secret);
+  });
+  $("#gks").onclick = () => guarded(async () => {
+    if (!$("#gk").checked && !items.some((x) => x.has_api_key) && !confirm("هیچ فروشگاهی کلید API ندارد؛ با خاموش‌کردن، سیستم‌های فعلی قطع می‌شوند. ادامه می‌دهید؟")) return;
+    await api("/admin/settings", { key: "allow_global_orders_key", value: $("#gk").checked }); alert("ذخیره شد.");
+  });
+  $("#bkd").onclick = () => guarded(async () => {
+    const j = await api("/admin/backup"), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 1)], { type: "application/json" })); a.download = `king-sms-backup-${tehDay()}.json`; a.click();
+  });
+  $("#bkf").onchange = (e) => guarded(async () => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (f.size > 2e6) return alert("فایل بیش از حد بزرگ است.");
+    let b; try { b = JSON.parse(await f.text()); } catch { return alert("فایل JSON معتبر نیست."); }
+    const r = await api("/admin/restore", { backup: b, mode: "preview" }), p = r.plan;
+    const msg = `بازگردانی انجام می‌شود:\n• ${p.settings} تنظیم\n• فروشگاه جدید: ${p.shops_new.join("، ") || "—"}\n• فروشگاه موجود (به‌روزرسانی): ${p.shops_update.length}\n• ${p.senders_new} فرستنده‌ی جدید\n${p.settings_skipped.length ? "• ردشده: " + p.settings_skipped.join("، ") + "\n" : ""}\n${p.webhook_note}\nادامه می‌دهید؟`;
+    if (!confirm(msg)) return;
+    await api("/admin/restore", { backup: b, mode: "apply" }); alert("بازگردانی انجام شد."); draw();
+  });
+  $("#rbas").onclick = () => guarded(async () => {
+    if (!$("#rba").checked && !confirm("با خاموش‌کردن قفل، کد جفت‌سازی قدیمی (۸ نویسه) هم پذیرفته می‌شود. مطمئنید؟")) return;
+    await api("/admin/settings", { key: "require_bot_activation", value: $("#rba").checked }); alert("ذخیره شد.");
+  });
+  el.querySelectorAll("select[data-sales]").forEach((sel) => sel.onchange = () => guarded(async () => {
+    await api("/admin/shops/update", { id: sel.dataset.sales, sales_mode: sel.value }); return draw();
+  }));
+  el.querySelectorAll("button[data-act]").forEach((b) => b.onclick = () => guarded(async () => {
+    const sh = items.find((x) => x.id === b.dataset.id), id = sh.id, act = b.dataset.act;
+    if (act === "rename") { const n = prompt("نام جدید فروشگاه", sh.name); if (n === null) return; await api("/admin/shops/update", { id, name: n }); return draw(); }
+    if (act === "toggle") { if (sh.is_active && !confirm("فروشگاه «" + sh.name + "» غیرفعال شود؟ سفارش جدید برای آن ساخته نمی‌شود.")) return; await api("/admin/shops/update", { id, is_active: !sh.is_active }); return draw(); }
+    if (act === "bot") { const u = prompt("نام کاربری ربات این فروشگاه، مثل @Kingvppnbot (خالی = حذف)", sh.bot_username ? "@" + sh.bot_username : ""); if (u === null) return; await api("/admin/shops/update", { id, bot_username: u.trim() }); return draw(); }
+    if (act === "fwd") { await api("/admin/shops/update", { id, forward_sms: sh.forward_sms === false }); return draw(); }
+    if (act === "fwdbody") { if (!sh.forward_body && !confirm("متن خام پیامک (شامل شماره کارت/مانده) به آدرس وب‌هوک ربات فرستاده شود؟ فقط اگر ربات شما امن است.")) return; await api("/admin/shops/update", { id, forward_body: !sh.forward_body }); return draw(); }
+    if (act === "hook") { const u = prompt("آدرس وب‌هوک (https؛ خالی = حذف وب‌هوک)", sh.webhook_url ?? ""); if (u === null) return;
+      const r = await api("/admin/shops/update", { id, webhook_url: u.trim() }); await draw(); if (r.webhook_secret) showOnce($("#shk"), "secret وب‌هوک «" + sh.name + "»", r.webhook_secret); return; }
+    if (act === "rotsec") { if (!confirm("secret قدیمی باطل می‌شود و باید در سیستم فروشگاه عوض شود. ادامه؟")) return; const r = await api("/admin/shops/update", { id, rotate_secret: true }); await draw(); return showOnce($("#shk"), "secret جدید وب‌هوک «" + sh.name + "»", r.webhook_secret); }
+    if (act === "testhook") { const r = await api("/admin/shops/test-webhook", { id }); return alert(r.delivered ? "✅ تحویل شد (کد " + r.status + ")" : "❌ تحویل نشد: " + (r.error ?? "کد " + r.status)); }
+    if (act === "rotkey") { if (!confirm((sh.has_api_key ? "کلید فعلی فوراً باطل می‌شود. " : "") + "کلید API جدید برای «" + sh.name + "» ساخته شود؟")) return; const r = await api("/admin/shops/api-key", { id, action: "rotate" }); await draw(); return showOnce($("#shk"), "کلید API فروشگاه «" + sh.name + "»", r.api_key); }
+    if (act === "revkey") { if (!confirm("کلید API «" + sh.name + "» باطل شود؟ سیستمی که از آن استفاده می‌کند قطع می‌شود.")) return; await api("/admin/shops/api-key", { id, action: "revoke" }); return draw(); }
+    if (act === "del") { const n = prompt("حذف فقط برای فروشگاهِ خالی ممکن است (برای غیرفعال‌کردن از «غیرفعال» استفاده کنید).\nبرای تأیید، نام فروشگاه را دقیقاً بنویسید:"); if (n === null) return;
+      try { await api("/admin/shops/delete", { id, confirm_name: n }); } catch (e) { if (e.message === "shop_not_empty") return alert("فروشگاه خالی نیست و حذف نشد (داده‌های مرتبط: " + JSON.stringify(e.data?.used ?? {}) + "). به‌جای حذف، آن را غیرفعال کنید."); throw e; }
+      return draw(); }
+  }));
+}
+async function renderSecurity(S, owner) {
+  const el = $("#sec"); if (!el) return;
+  const m = await api("/admin/mfa");
+  el.innerHTML = `<div class="card"><h3>امنیت حساب (احراز هویت دومرحله‌ای)</h3>
+    <p>وضعیت حساب شما: <b>${m.enabled ? "🟢 فعال" : m.pending ? "🟡 در حال فعال‌سازی (کد تأیید نشده)" : "⚪ غیرفعال"}</b></p>
+    <div id="mfa_area"></div>
+    <div class="bar">${m.enabled ? `<button class="bad" id="mfa_off">غیرفعال‌سازی</button>` : `<button class="pri" id="mfa_on">${m.pending ? "شروع دوباره" : "شروع فعال‌سازی"}</button>`}</div>
+    ${owner ? `<hr style="border:0;border-top:1px solid var(--bd);margin:12px 0">
+      <div><label><input type="checkbox" id="rs" ${m.require_stepup ? "checked" : ""}> تأیید مجدد رمز برای عملیات حساس (تأیید دستی، تنظیمات، لغو دستگاه، کاربران، فروشگاه‌ها) — توصیه می‌شود روشن بماند</label></div>
+      <div style="margin-top:6px"><label><input type="checkbox" id="rm" ${m.require_mfa ? "checked" : ""}> الزام MFA برای همه‌ی مدیران (بدون آن عملیات حساس مجاز نیست)</label></div>
+      <div class="bar"><button id="secsave">ذخیره‌ی سیاست‌ها</button></div>` : ""}
+    <small>با برنامه‌ی احراز هویت (Google Authenticator، Microsoft Authenticator، Aegis، …) کد ۶رقمی می‌سازید. ابتدا مطمئن شوید خودتان فعال کرده‌اید و بعد «الزام MFA» را روشن کنید.</small></div>`;
+  const area = $("#mfa_area"), redraw = () => renderSecurity(S, owner);
+  if ($("#mfa_on")) $("#mfa_on").onclick = () => guarded(async () => {
+    const pw = prompt("برای شروع، رمز عبور خود را وارد کنید:"); if (pw === null) return;
+    const r = await rawApi("/admin/mfa/setup", { password: pw });
+    let qr = ""; try { const q = qrcode(0, "M"); q.addData(r.uri); q.make(); qr = `<div style="width:200px;height:200px;background:#fff;border-radius:12px;padding:6px">${q.createSvgTag({ cellSize: 5, margin: 1, scalable: true })}</div>`; } catch { /* بدون QR: ورود دستی کلید */ }
+    area.innerHTML = `<div class="card"><p>۱) در برنامه‌ی احراز هویت QR زیر را اسکن کنید، یا «افزودن حساب ← وارد کردن کلید» را بزنید و این کلید را وارد کنید (نوع: زمان‌محور):</p>${qr}
+      <p><code dir="ltr" style="user-select:all;word-break:break-all">${esc(r.secret)}</code></p>
+      <p><small>یا این نشانی را در برنامه‌ی موبایل باز کنید: <code dir="ltr" style="word-break:break-all">${esc(r.uri)}</code></small></p>
+      <p>۲) کد ۶رقمی که برنامه نشان می‌دهد را اینجا بزنید:</p>
+      <div class="bar"><input id="mfa_cd" inputmode="numeric" maxlength="6" placeholder="کد ۶رقمی" style="width:120px;direction:ltr"><button class="pri" id="mfa_ok">تأیید و فعال‌سازی</button></div></div>`;
+    $("#mfa_ok").onclick = () => guarded(async () => { await rawApi("/admin/mfa/enable", { code: $("#mfa_cd").value.trim() }); STEPTOK = null; alert("احراز هویت دومرحله‌ای فعال شد."); redraw(); });
+  });
+  if ($("#mfa_off")) $("#mfa_off").onclick = () => guarded(async () => {
+    const pw = prompt("رمز عبور:"); if (pw === null) return; const cd = prompt("کد ۶رقمی برنامه‌ی احراز هویت:"); if (cd === null) return;
+    await rawApi("/admin/mfa/disable", { password: pw, code: cd.trim() }); STEPTOK = null; alert("غیرفعال شد."); redraw();
+  });
+  if ($("#secsave")) $("#secsave").onclick = () => guarded(async () => {
+    if ($("#rm").checked && !m.enabled && !confirm("شما هنوز MFA را فعال نکرده‌اید؛ با روشن‌کردن این گزینه خودتان هم نمی‌توانید عملیات حساس انجام دهید تا آن را فعال کنید. ادامه؟")) return;
+    await api("/admin/settings", { key: "require_stepup", value: $("#rs").checked }); await api("/admin/settings", { key: "require_mfa", value: $("#rm").checked }); alert("ذخیره شد."); redraw();
+  });
+}
+const RET = [["retention_sms_days", "پیامک‌ها", 180], ["retention_audit_days", "لاگ ممیزی", 365], ["retention_candidates_days", "فرستنده‌های پیشنهادی", 60], ["retention_orders_days", "سفارش‌های بسته‌شده", 0], ["retention_events_days", "رویدادهای وب‌هوک", 30]];
+function renderRetention(S, owner) {
+  const el = $("#ret"); if (!el) return;
+  const dis = owner ? "" : "disabled", val = (k, d) => S[k]?.value ?? d;
+  el.innerHTML = `<div class="card"><h3>نگهداری و پاک‌سازی خودکار داده</h3>
+    <small>هر روز یک‌بار، داده‌ی قدیمی‌تر از تعداد روز تعیین‌شده پاک می‌شود. ۰ = هرگز پاک نشود؛ حداقل مقدار مجاز ۷ روز است. پاک‌سازی برگشت‌پذیر نیست؛ قبلش بکاپ داشته باشید.</small>
+    <div class="bar">${RET.map(([k, l, d]) => `<label>${l} (روز): <input data-k="${k}" type="number" min="0" max="3650" value="${val(k, d)}" ${dis} style="width:90px"></label>`).join(" ")}</div>
+    <h4>هشدار افزایش نرخ خطا</h4>
+    <div class="bar"><label>آستانه (۰ تا ۱، مثلاً ۰٫۳ = ۳۰٪): <input id="er_t" type="number" step="0.05" min="0" max="1" value="${val("error_rate_alert_threshold", 0.3)}" ${dis} style="width:90px"></label>
+      <label>بازه (دقیقه): <input id="er_w" type="number" min="5" max="1440" value="${val("error_rate_window_minutes", 60)}" ${dis} style="width:90px"></label></div>
+    <h4>هشدارهای هوشمند</h4>
+    <div class="bar"><label><input type="checkbox" id="sl_on" ${val("silence_alert", true) ? "checked" : ""} ${dis}> پیش‌بینی سکوت دستگاه</label>
+      <label>حساسیت (چند برابر ریتم معمول): <input id="sl_f" type="number" min="2" max="30" value="${val("silence_factor", 6)}" ${dis} style="width:80px"></label>
+      <label>هشدار پیامک معطل‌مانده بعد از (دقیقه، ۰ = خاموش): <input id="rv_m" type="number" min="0" max="1440" value="${val("review_alert_minutes", 10)}" ${dis} style="width:80px"></label></div>
+    <small>سکوت: اگر گوشی معمولاً هر چند دقیقه پیامک می‌گرفت و ناگهان ساکت شد، با علت محتمل (اینترنت، باتری، دسترسی…) به تلگرام خبر می‌دهد. ساعت ۰۱ تا ۰۷ تهران هشدار نمی‌دهد.</small>
+    <div class="bar">${owner ? `<button class="pri" id="retsave">💾 ذخیره</button>` : "<small>(فقط مدیر کل)</small>"}</div></div>
+    <div class="card"><h3>مبلغ یکتا برای سفارش‌ها</h3>
+    <small>برای اینکه دو سفارش هم‌مبلغ هم‌زمان «چند سفارش هم‌مبلغ» (بررسی دستی) نشوند، به مبلغ هر سفارش چند «پله» اضافه می‌شود. فروشگاه باید به مشتری <b>مبلغ قابل پرداخت</b> (فیلد amount پاسخ) را نشان دهد، نه مبلغ اصلی.</small>
+    <div class="bar"><label>حالت: <select id="ua_m" ${dis}>${[["off", "خاموش"], ["conflict", "فقط هنگام تداخل"], ["always", "همیشه (پیشنهادی)"]].map(([v, l]) => `<option value="${v}" ${val("unique_amount_mode", "off") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label>اندازه‌ی پله (ریال): <input id="ua_s" type="number" min="1" max="1000" value="${val("unique_amount_step", 10)}" ${dis} style="width:80px"></label>
+      <label>حداکثر پله: <input id="ua_x" type="number" min="1" max="99" value="${val("unique_amount_max_steps", 20)}" ${dis} style="width:80px"></label></div>
+    <div class="bar">${owner ? `<button class="pri" id="uasave">💾 ذخیره</button>` : ""}</div></div>
+    <div class="card"><h3>عمر توکن دستگاه‌ها</h3>
+    <small>۰ = بی‌انقضا. وگرنه (۷ تا ۳۶۵۰ روز) برنامه‌ی اندروید در ۸۰٪ عمر خودش توکن را عوض می‌کند. دستگاهی که بیش از مهلت خاموش بوده تا ۷ روز دیگر فقط می‌تواند توکن را تازه کند؛ بعد از آن باید دوباره جفت شود. برنامه‌های قدیمی (قبل از ۱٫۵) تازه‌سازی خودکار ندارند؛ قبل از روشن کردن همه را به‌روز کنید.</small>
+    <div class="bar"><label>حداکثر عمر توکن (روز): <input id="tk_d" type="number" min="0" max="3650" value="${val("device_token_max_age_days", 0)}" ${dis} style="width:90px"></label>
+      ${owner ? `<button class="pri" id="tksave">💾 ذخیره</button>` : ""}</div></div>
+    <div class="card"><h3>به‌روزرسانی کلاینت‌ها</h3>
+    <small>نسخه‌ی منتشرشده و آدرس دانلود (فقط https). دستگاه‌ها در heartbeat اطلاع می‌گیرند؛ فایل با SHA-256 قبل از نصب بررسی می‌کند.</small>
+    <div class="bar" style="display:none"><label>ویندوز — آخرین نسخه: <input id="u_wv" dir="ltr" value="${esc(val("latest_windows_version", ""))}" ${dis} style="width:90px"></label>
+      <label>آدرس: <input id="u_wu" dir="ltr" value="${esc(val("windows_update_url", ""))}" ${dis} style="width:320px"></label></div>
+    <div class="bar" style="display:none"><label>SHA-256 نصاب ویندوز: <input id="u_ws" dir="ltr" value="${esc(val("windows_update_sha256", ""))}" ${dis} style="width:520px"></label></div>
+    <div class="bar"><label>اندروید — آخرین نسخه: <input id="u_av" dir="ltr" value="${esc(val("latest_android_version", ""))}" ${dis} style="width:90px"></label>
+      <label>آدرس: <input id="u_au" dir="ltr" value="${esc(val("android_update_url", ""))}" ${dis} style="width:320px"></label></div>
+    <div class="bar">${owner ? `<button class="pri" id="updsave">💾 ذخیره</button>` : ""}</div></div>`;
+  if (!owner) return;
+  const saveAll = (pairs) => guarded(async () => { for (const [k, v] of pairs) await api("/admin/settings", { key: k, value: v }); alert("ذخیره شد."); });
+  $("#retsave").onclick = () => saveAll([...[...el.querySelectorAll("input[data-k]")].map((i) => [i.dataset.k, i.value === "" ? NaN : Number(i.value)]),
+    ["error_rate_alert_threshold", Number($("#er_t").value)], ["error_rate_window_minutes", Number($("#er_w").value)],
+    ["silence_alert", $("#sl_on").checked], ["silence_factor", Number($("#sl_f").value)], ["review_alert_minutes", Number($("#rv_m").value)]]);
+  $("#uasave").onclick = () => saveAll([["unique_amount_mode", $("#ua_m").value], ["unique_amount_step", Number($("#ua_s").value)], ["unique_amount_max_steps", Number($("#ua_x").value)]]);
+  $("#tksave").onclick = () => saveAll([["device_token_max_age_days", Number($("#tk_d").value)]]);
+  $("#updsave").onclick = () => saveAll([["latest_windows_version", $("#u_wv").value.trim()], ["windows_update_url", $("#u_wu").value.trim()], ["windows_update_sha256", $("#u_ws").value.trim().toLowerCase()],
+    ["latest_android_version", $("#u_av").value.trim()], ["android_update_url", $("#u_au").value.trim()]]);
+}
+
+const TABS = { overview: "📊 نمای کلی", radar: "📡 رادار پشتیبانی", sms: "💬 پیامک‌ها", search: "🔎 جستجو", threads: "🗂 گفتگوها", compare: "📈 مقایسه", review: "🔍 بررسی دستی", orders: "🧾 سفارش‌ها", devices: "📱 دستگاه‌ها", forwarded: "🤖 فوروارد به ربات", channels: "🔌 کانال‌ها", customers: "👥 مشتریان", admins: "🛡 مدیران پنل", queue: "📤 صف ارسال", modems: "📟 مودم‌ها", errors: "⚠️ خطاها", reports: "📈 گزارش‌ها", senders: "🏦 فرستنده‌ها", settings: "⚙️ تنظیمات و کاربران", audit: "📜 ممیزی" };
+function drawTabs() { $("#tabs").innerHTML = Object.entries(TABS).filter(([k]) => (k !== "admins" || ROLE === "owner") && (k !== "channels" || ["owner", "shop_admin"].includes(ROLE)) && (k !== "search" || ["owner", "shop_admin"].includes(ROLE))).map(([k, v]) => `<button class="${k === TAB ? "on" : ""}" data-t="${k}">${v}</button>`).join(""); }
+$("#tabs").onclick = (e) => { const t = e.target.dataset.t; if (t) { TAB = t; show(); } };
+
+// بازخوانی خودکار: بازه‌ی انتخابی کاربر (تنظیمات ← همین مرورگر)؛ فقط تب‌های «زنده» (فرم‌ها دست نمی‌خورند)
+const REF_OPTS = [0, 5, 10, 15, 30, 60], AUTO_TABS = new Set(["overview", "radar", "threads", "compare", "devices", "review", "queue", "modems", "errors"]);
+const loadRefresh = () => { try { const v = localStorage.getItem("king_refresh"); if (v !== null && REF_OPTS.includes(Number(v))) return Number(v); } catch {} return 15; };
+let REFRESH = loadRefresh(), BUSY = false;
+function setRefresh(n) { REFRESH = n; try { localStorage.setItem("king_refresh", String(n)); } catch {} schedule(); startWatch(true); }
+function schedule() {
+  clearInterval(TIMER); TIMER = null; const v = $("#view");
+  if (!REFRESH || !AUTO_TABS.has(TAB)) return;
+  TIMER = setInterval(async () => {
+    if (BUSY || $("#dlg").open || $("#sdlg").open) return;
+    BUSY = true; try { await (v._reload ? v._reload() : VIEWS[TAB](v)); } catch {} finally { BUSY = false; }
+  }, REFRESH * 1000);
+}
+async function show() {
+  drawTabs(); clearInterval(TIMER);
+  const v = $("#view"); v.onclick = null; v._reload = null; v.innerHTML = "در حال بارگذاری…";
+  try { await VIEWS[TAB](v); } catch (e) { v.innerHTML = `<div class="card bad">خطا: ${esc(e.message)}</div>`; }
+  schedule();
+}
+const mgr = () => ["owner", "shop_admin"].includes(ROLE);
+const STEP = 50, PG = { devices: 0 };
+const ago = (sec) => sec == null ? "—" : sec < 90 ? `${sec} ثانیه` : sec < 5400 ? `${Math.round(sec / 60)} دقیقه` : sec < 172800 ? `${Math.round(sec / 3600)} ساعت` : `${Math.round(sec / 86400)} روز`;
+const tehDay = (back = 0) => new Date(Date.now() - back * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Tehran" });
+const BANKS = ["بانک ملی ایران", "بانک ملت", "بانک صادرات ایران", "بانک تجارت", "بانک سپه", "بانک رفاه کارگران", "بانک مسکن", "بانک کشاورزی", "بانک صنعت و معدن", "بانک توسعه تعاون", "بانک توسعه صادرات", "پست بانک ایران", "بانک پارسیان", "بانک پاسارگاد", "بانک سامان", "بانک اقتصاد نوین", "بانک کارآفرین", "بانک سینا", "بانک شهر", "بانک دی", "بانک ایران زمین", "بانک آینده", "بانک گردشگری", "بانک سرمایه", "بانک قوامین", "بانک حکمت ایرانیان", "بانک مهر ایران", "بانک قرض‌الحسنه رسالت", "موسسه اعتباری نور", "بانک مرکزی"];
+const bankList = `<datalist id="banks">${BANKS.map((b) => `<option value="${b}">`).join("")}</datalist>`;
+const pagerHtml = (off, more) => `<div class="bar"><button data-pg="-1" ${off ? "" : "disabled"}>قبلی</button><span class="tag">صفحه ${off / STEP + 1}</span><button data-pg="1" ${more ? "" : "disabled"}>بعدی</button></div>`;
+
+const VIEWS = {
+  async forwarded(v) { // پیامک‌هایی که به ربات فوروارد شده‌اند + وضعیت تحویل (رویداد sms.received)
+    const FS = { delivered: ["ok", "تحویل شد"], pending: ["warn", "در صف/تلاش مجدد"], failed: ["bad", "ناموفق"] };
+    let f = "", off = 0;
+    const draw = async () => {
+      const r = await api(`/admin/forwarded?limit=${STEP}&offset=${off}${f ? "&state=" + f : ""}`);
+      const c = r.counts ?? { delivered: 0, pending: 0, failed: 0 };
+      const cols = [["زمان", (x) => when(x.created_at)], ["شناسه پیامک", (x) => `<code>${esc(x.sms.short_id ?? "—")}</code>`], ["فرستنده", (x) => esc(x.sms.sender ?? "—")], ["مبلغ", (x) => money(x.sms.amount)],
+        ["نتیجه تطبیق", (x) => tag(x.sms.status, ST)], ["وضعیت تحویل به ربات", (x) => `<span class="tag ${FS[x.state][0]}">${FS[x.state][1]}</span>${x.attempts > 1 ? ` <small>(${x.attempts} تلاش)</small>` : ""}${x.last_error ? `<br><small>${esc(x.last_error)}</small>` : ""}`],
+        ["", (x) => mgr() && x.state === "failed" ? `<button data-retry="${esc(x.id)}">ارسال دوباره</button>` : ""]];
+      v.innerHTML = `<div class="cards"><div class="card"><small>تحویل‌شده</small><b>${c.delivered}</b></div><div class="card"><small>در صف</small><b>${c.pending}</b></div><div class="card ${c.failed ? "bad" : ""}"><small>ناموفق</small><b>${c.failed}</b></div></div>
+        <div class="bar"><select id="fw_f"><option value="">همه</option><option value="delivered">تحویل‌شده</option><option value="pending">در صف</option><option value="failed">ناموفق</option></select><small>۱۰۰۰ رویداد آخر؛ متن پیامک نمایش داده نمی‌شود.</small></div>
+        ${table(cols, r.items)}${pagerHtml(off, r.has_more)}`;
+      $("#fw_f").value = f;
+    };
+    v._reload = draw;
+    v.onchange = (e) => { if (e.target.id === "fw_f") { f = e.target.value; off = 0; draw(); } };
+    v.onclick = async (e) => {
+      const pg = e.target.dataset.pg; if (pg) { off = Math.max(0, off + STEP * Number(pg)); return draw(); }
+      const id = e.target.dataset.retry; if (!id) return;
+      try { await api("/admin/forwarded/retry", { id: Number(id) || id }); } catch (er) { if (er.message !== "stepup_cancelled") alert(ERRS[er.message] ?? er.message); }
+      draw();
+    };
+    await draw();
+  },
+  async customers(v) { // مشتریان ربات (بر اساس ref سفارش)
+    let q = "", off = 0;
+    const draw = async () => {
+      const r = await api(`/admin/customers?limit=${STEP}&offset=${off}${q ? "&q=" + encodeURIComponent(q) : ""}`);
+      const TIER = { new: "🆕 جدید", building: "🌱 در حال ساخت", trusted: "🏅 قابل‌اعتماد", risky: "⚠️ پرخطر" };
+      const cols = [["مشتری", (x) => `<a href="#" data-ref="${esc(x.ref)}" data-shop="${esc(x.shop_id)}" data-by="${esc(x.by ?? "ref")}">${esc(x.ref)}</a>`, (x) => x.ref], ["اعتماد", (x) => x.trust ? `<span class="tag ${x.trust.tier === "risky" ? "bad" : x.trust.tier === "trusted" ? "ok" : ""}" title="امتیاز تقریبی (فقط از روی سفارش‌ها)">${TIER[x.trust.tier]} · ${x.trust.score}</span>` : "—", (x) => x.trust ? x.trust.score : ""], ["سفارش‌ها", (x) => x.orders], ["پرداخت‌شده", (x) => x.confirmed], ["در انتظار", (x) => x.pending], ["لغو/منقضی", (x) => x.other],
+        ["جمع پرداخت‌ها", (x) => money(x.confirmed_amount)], ["کارت‌ها", (x) => esc((x.cards ?? []).join("، ") || "—")], ["اولین سفارش", (x) => when(x.first_order_at)], ["آخرین سفارش", (x) => when(x.last_order_at)], ["آخرین پرداخت", (x) => when(x.last_paid_at)]];
+      v.innerHTML = `<div class="bar"><input id="cu_q" placeholder="جستجوی ref مشتری" value="${esc(q)}"><button id="cu_go">جستجو</button><span class="tag">${r.total} مشتری</span>${r.truncated ? `<small>فقط ۵۰۰۰ سفارش آخر بررسی شد</small>` : ""}</div>${table(cols, r.items)}${pagerHtml(off, off + STEP < r.total)}`;
+    };
+    v._reload = draw;
+    v.onclick = async (e) => {
+      const t = e.target;
+      if (t.id === "cu_go") { q = $("#cu_q").value.trim(); off = 0; return draw(); }
+      if (t.dataset.pg) { off = Math.max(0, off + STEP * Number(t.dataset.pg)); return draw(); }
+      if (t.dataset.ref) {
+        e.preventDefault();
+        const r = await api(`/admin/customers/orders?ref=${encodeURIComponent(t.dataset.ref)}&shop_id=${encodeURIComponent(t.dataset.shop)}&by=${encodeURIComponent(t.dataset.by ?? "ref")}`);
+        dlg(`<h3>سفارش‌های ${esc(t.dataset.ref)}</h3>` + (r.trust ? `<p><b>${esc(r.trust.tier_fa)}</b> · امتیاز اعتماد <b>${r.trust.score}</b> از ۱۰۰<br><small>${r.trust.reasons.map((x) => esc(x)).join(" · ") || "—"}</small></p>` : "") + table([["زمان", (x) => when(x.created_at)], ["مبلغ", (x) => money(x.amount)], ["وضعیت", (x) => esc(x.status)], ["کارت", (x) => esc(x.card_last4 ?? "—")], ["پیامک تأییدکننده", (x) => x.sms ? `<code>${esc(x.sms.short_id)}</code> ${esc(x.sms.sender ?? "")}` : "—"]], r.items));
+      }
+    };
+    v.onkeydown = (e) => { if (e.key === "Enter" && e.target.id === "cu_q") $("#cu_go").click(); };
+    await draw();
+  },
+  async admins(v) { // مدیران پنل: ساخت/ریست کد/نقش/غیرفعال/حذف (فقط مالک کل)
+    const RN = { owner: "مالک", shop_admin: "مدیر فروشگاه", operator: "اپراتور", viewer: "ناظر" };
+    const draw = async () => {
+      const r = await api("/admin/panel-admins");
+      const cols = [["شماره", (x) => `<span dir="ltr">${esc(x.phone)}</span>`], ["نام", (x) => esc(x.name ?? "—")], ["نقش", (x) => `<select data-role="${esc(x.id)}">${Object.entries(RN).map(([k, n]) => `<option value="${k}" ${k === x.role ? "selected" : ""}>${n}</option>`).join("")}</select>`],
+        ["وضعیت", (x) => !x.is_active ? tag("rejected", { rejected: "غیرفعال" }) : x.locked ? `<span class="tag warn">قفل موقت</span>` : x.must_change ? `<span class="tag warn">باید کد را عوض کند</span>` : `<span class="tag ok">فعال</span>`],
+        ["آخرین ورود", (x) => when(x.last_login_at)],
+        ["عملیات", (x) => `<button data-reset="${esc(x.id)}">کد جدید</button> <button data-tog="${esc(x.id)}" data-on="${x.is_active ? 1 : 0}">${x.is_active ? "غیرفعال" : "فعال"}</button> <button data-del="${esc(x.id)}">حذف</button>`]];
+      v.innerHTML = `<div class="card"><h3>➕ مدیر جدید</h3><div class="bar"><input id="ad_phone" placeholder="شماره موبایل" dir="ltr"><input id="ad_name" placeholder="نام (اختیاری)"><select id="ad_role">${Object.entries(RN).map(([k, n]) => `<option value="${k}" ${k === "shop_admin" ? "selected" : ""}>${n}</option>`).join("")}</select><button class="pri" id="ad_add">ساخت و دریافت کد</button></div><small>کد فقط یک‌بار نمایش داده می‌شود؛ مدیر در اولین ورود باید کد خودش را انتخاب کند.</small></div>${table(cols, r.items)}`;
+    };
+    const showCode = (title, phone, code) => dlg(`<h3>${title}</h3><p>شماره: <b dir="ltr">${esc(phone)}</b></p><p>کد مدیر (فقط همین‌جا دیده می‌شود):</p><p style="font-size:22px;direction:ltr;text-align:center"><code id="ad_code">${esc(code)}</code></p><p><button onclick="navigator.clipboard?.writeText($('#ad_code').textContent)">کپی</button></p><small>آن را از راه امن برای مدیر بفرستید.</small>`);
+    const guard = async (f) => { try { await f(); } catch (er) { if (er.message !== "stepup_cancelled") alert(ERRS[er.message] ?? { bad_phone: "شماره معتبر نیست.", phone_exists: "این شماره قبلاً ثبت شده.", last_owner: "حداقل یک مالک فعال باید بماند.", cannot_delete_self: "نمی‌توانید خودتان را حذف کنید.", cannot_disable_self: "نمی‌توانید خودتان را غیرفعال کنید.", forbidden: "فقط مالک کل به این بخش دسترسی دارد." }[er.message] ?? er.message); } draw(); };
+    v._reload = draw;
+    v.onclick = (e) => { const t = e.target, d = t.dataset;
+      if (t.id === "ad_add") return guard(async () => { const r = await api("/admin/panel-admins", { phone: $("#ad_phone").value, name: $("#ad_name").value, role: $("#ad_role").value }); showCode("✅ مدیر ساخته شد", r.admin.phone, r.code); });
+      if (d.reset) { const row = t.closest("tr"); return confirm("کد جدید ساخته شود؟ نشست‌ها و کد قبلی این مدیر باطل می‌شود.") && guard(async () => { const r = await api("/admin/panel-admins/reset", { id: d.reset }); showCode("🔑 کد جدید", row.cells[0].textContent, r.code); }); }
+      if (d.tog) return guard(() => api("/admin/panel-admins/update", { id: d.tog, is_active: d.on !== "1" }));
+      if (d.del) return confirm("این مدیر حذف شود؟") && guard(() => api("/admin/panel-admins/delete", { id: d.del }));
+    };
+    v.onchange = (e) => { const id = e.target.dataset.role; if (id) guard(() => api("/admin/panel-admins/update", { id, role: e.target.value })); };
+    await draw();
+  },
+  async overview(v) {
+    const o = await api("/admin/overview");
+    const IC = { "دستگاه آنلاین": "📱", "صف ارسال معوق": "📥", "خطای مودم": "📡", "پیامک امروز": "💬", "نیازمند بررسی": "🔍", "جمع تأییدشده امروز": "💰", "آخرین ارتباط دستگاه": "🕒" };
+    const c = (t, b) => { const tone = t === "نیازمند بررسی" && b > 0 ? "warn" : t === "خطای مودم" && b > 0 ? "bad" : t === "جمع تأییدشده امروز" ? "ok" : ""; const sm = String(b).length > 9 ? "sm" : ""; return `<div class="card ${tone} ${sm}"><span><span class="ic">${IC[t] ?? ""}</span>${t}</span><b>${b}</b></div>`; };
+    v.innerHTML = `<div class="cards">${c("دستگاه آنلاین", `${o.devices_online}/${o.devices_total}`)}${c("صف ارسال معوق", o.queue)}${c("خطای مودم", o.modem_errors)}${c("پیامک امروز", o.today_total)}${c("نیازمند بررسی", o.review)}${c("جمع تأییدشده امروز", money(o.confirmed_amount))}${c("آخرین ارتباط دستگاه", when(o.last_device_seen))}</div>
+    <div class="card"><b style="font-size:15px">وضعیت پیامک‌های امروز</b><div class="chips">${Object.entries(o.today_by_status).map(([k, n]) => `<span class="chip">${tag(k)}<b>${n}</b></span>`).join("") || "—"}</div></div>`;
+  },
+  async radar(v) { // رادار پشتیبانی: پیامک‌های زنده با «سفر» هر پیامک؛ موارد مشکل‌دار قرمز چشمک می‌زنند
+    const r = await api("/admin/radar"); soundCheck(r.items); const items = r.items, secAgo = (iso) => Math.round((Date.now() - new Date(iso)) / 1000);
+    const FW = { delivered: ["y", "🤖 تحویل شد"], pending: ["w", "🤖 در صف"], failed: ["x", "🤖 ناموفق"] };
+    const journey = (x) => `<span class="jr"><i class="y">📥 دریافت</i><i class="${x.order ? "y" : x.level === "ok" ? "" : "x"}">🧾 ${x.order ? "سفارش " + esc(x.order.short_id) : "بدون سفارش"}</i><i class="${x.fw ? FW[x.fw.state][0] : ""}">${x.fw ? FW[x.fw.state][1] : "🤖 —"}</i></span>`;
+    const custMsg = (x) => { const amt = money(x.parsed_amount), oid = x.order?.short_id;
+      if (x.status === "confirmed") return `سلام 🌹\nپرداخت شما به مبلغ ${amt} با موفقیت تأیید شد${oid ? ` (سفارش ${oid})` : ""}. ممنون از خرید شما 🙏`;
+      if (x.match_result === "card_mismatch") return `سلام 🌹\nپرداخت ${amt} دریافت شد ولی کارت پرداخت‌کننده با کارت ثبت‌شده در سفارش یکی نیست. لطفاً ۴ رقم آخر کارتی که با آن پرداخت کرده‌اید را بفرستید تا سریع بررسی کنیم.`;
+      if (x.status === "rejected" || x.status === "error") return `سلام 🌹\nپرداخت ${amt} هنوز قابل تأیید نیست. لطفاً تصویر رسید پرداخت را بفرستید تا بررسی کنیم.`;
+      if (!x.order && x.status !== "needs_review") return `سلام 🌹\nپرداخت ${amt} دریافت شد اما به سفارشی وصل نشد. لطفاً شماره سفارش و ۴ رقم آخر کارت را بفرستید تا همین حالا پیگیری کنیم.`;
+      return `سلام 🌹\nپرداخت ${amt} شما دریافت شده و در حال بررسی است؛ به‌محض تأیید خبرتان می‌کنیم. ممنون از شکیبایی‌تان 🙏`; };
+    const receipt = async (x) => { // رسید تصویری برند‌دار؛ فقط ۴ رقم آخر کارت (بدون متن پیامک)
+      try { await document.fonts?.ready; } catch {}
+      const W = 720; let qm = null; // QR استعلام: اگر لینک یا کتابخانه‌ی QR نبود، رسید بدون QR ساخته می‌شود
+      try { const lk = await api("/admin/receipt/link", { sms_id: x.id }); const q = qrcode(0, "M"); q.addData(lk.url); q.make(); if (q.getModuleCount() > 0) qm = q; } catch {}
+      const H = qm ? 1300 : 980, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+      const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0b0b0f"); bg.addColorStop(1, "#17120a"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#d4af37"; g.lineWidth = 4; g.strokeRect(24, 24, W - 48, H - 48); g.lineWidth = 1; g.strokeStyle = "rgba(212,175,55,.45)"; g.strokeRect(38, 38, W - 76, H - 76);
+      const img = new Image(); await new Promise((done) => { img.onload = done; img.onerror = done; img.src = "data:image/jpeg;base64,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"; });
+      g.drawImage(img, W / 2 - 90, 70, 180, 180);
+      const F = (px) => `700 ${px}px Vazirmatn, Tahoma, sans-serif`, T = (t, px, col, y, al = "center", xx = W / 2) => { g.font = F(px); g.fillStyle = col; g.textAlign = al; g.direction = /^[\x20-\x7e…]+$/.test(t) ? "ltr" : "rtl"; g.fillText(t, xx, y); };
+      T("کینگ ولت پیامک", 34, "#f4d675", 300); T("رسید پرداخت", 30, "#f3ecd6", 350); T("✓ پرداخت تأیید شد", 24, "#4ade80", 395); T(moneyRaw(x.parsed_amount), 46, "#d4af37", 475);
+      const rowsR = [["فروشگاه", x.shop_name || "—"], ["زمان پرداخت", (() => { const d = new Date(x.received_at), o = { timeZone: "Asia/Tehran" }; return d.toLocaleDateString("fa-IR", { ...o, year: "numeric", month: "2-digit", day: "2-digit" }) + " — " + d.toLocaleTimeString("fa-IR", { ...o, hour: "2-digit", minute: "2-digit" }); })()], ["شماره سفارش", x.order?.short_id || "—"], ["کد پیگیری", x.short_id], ["کارت پرداخت‌کننده", x.parsed_card_last4 ? "…" + x.parsed_card_last4 : "—"], ["روش تأیید", x.match_result === "manual" ? "تأیید دستی" : "تأیید خودکار"]];
+      rowsR.forEach(([l, val], i) => { const y = 548 + i * 58; g.strokeStyle = "rgba(212,175,55,.22)"; g.lineWidth = 1; g.beginPath(); g.moveTo(70, y + 22); g.lineTo(W - 70, y + 22); g.stroke(); T(l, 23, "#a99c76", y, "right", W - 70); T(String(val), 25, "#f3ecd6", y, "left", 70); });
+      if (qm) { const n = qm.getModuleCount(), cell = Math.max(1, Math.floor(240 / n)), size = cell * n, ox = Math.round((W - size) / 2), oy = 900;
+        g.fillStyle = "#fff"; g.fillRect(ox - 12, oy - 12, size + 24, size + 24); g.fillStyle = "#000"; for (let r2 = 0; r2 < n; r2++) for (let c2 = 0; c2 < n; c2++) if (qm.isDark(r2, c2)) g.fillRect(ox + c2 * cell, oy + r2 * cell, cell, cell);
+        T("برای اطمینان از اصالت رسید، QR را اسکن کنید", 20, "#d4af37", oy + size + 48); }
+      T("صادرشده به‌صورت خودکار توسط کینگ ولت پیامک", 20, "#a99c76", H - 70);
+      dlg(`<h3>🧾 رسید پرداخت</h3><div id="rcw" style="text-align:center"></div><p><a id="rcd" class="tag" style="cursor:pointer" download="receipt-${esc(x.short_id)}.png">⬇️ دانلود PNG</a> <button id="rcs" class="hide">📤 اشتراک‌گذاری</button></p>`);
+      c.id = "rc"; c.style.cssText = "width:min(340px,70vw);height:auto;border-radius:12px"; $("#rcw").appendChild(c); $("#rcd").href = c.toDataURL("image/png");
+      c.toBlob((blob) => { if (!blob) return; const f = new File([blob], `receipt-${x.short_id}.png`, { type: "image/png" }); if (navigator.canShare?.({ files: [f] })) { const sb = $("#rcs"); sb.classList.remove("hide"); sb.onclick = () => navigator.share({ files: [f], title: "رسید پرداخت" }).catch(() => {}); } });
+    };
+    const prim = r.devices.filter((d) => !d.is_backup), bkOn = r.devices.filter((d) => d.is_backup && d.online && d.health_status !== "bad");
+    const failover = prim.length > 0 && bkOn.length > 0 && prim.every((d) => !d.online || d.silent || d.health_status === "bad");
+    const sc = r.score ? `<span class="chip" title="۴۰٪ آنلاین‌بودن گوشی‌ها · ۴۰٪ تطبیق خودکار · ۲۰٪ پیامک‌های معطل‌مانده"><b style="color:var(${r.score.score >= 75 ? "--ok" : r.score.score >= 50 ? "--warn" : "--bad"})">🧭 ${r.score.score}</b> از ۱۰۰ · ${esc(r.score.grade_fa)}</span>` : "";
+    const spark = (hist) => { const p = (hist ?? []).filter((x) => x.b !== null); if (p.length < 2) return ""; const W = 96, Hh = 26, n = p.length, pts = p.map((x, i) => `${Math.round((i / (n - 1)) * W)},${Math.round(Hh - 2 - (x.b / 100) * (Hh - 4))}`).join(" "), down = (hist ?? []).filter((x) => x.n === 0).length;
+      return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="باتری ${p[n - 1].b}٪" style="vertical-align:middle"><polyline fill="none" stroke="${p[n - 1].b <= 15 ? "var(--bad)" : "var(--pri)"}" stroke-width="1.6" points="${pts}"/></svg> <small>🔋 ${p[n - 1].b}٪${down ? ` · ${down} بار قطعی اینترنت` : ""}</small>`; };
+    const devCards = r.devices.map((d) => { const tone = d.silent ? "bad" : d.online ? "ok" : "warn";
+      return `<div class="card sm dv ${tone}"><span><span class="dot ${tone === "ok" ? "" : tone}"></span>${esc(d.name)}${d.is_backup ? ` <span class="tag ok">🛡 پشتیبان${failover && d.online ? " · جایگزین فعال" : ""}</span>` : ""}</span><b>آخرین پیامک: ${d.last_sms_sec == null ? "—" : ago(d.last_sms_sec) + " پیش"}</b><small>ریتم معمول: ${d.typical_sec ? "هر " + ago(d.typical_sec) : "—"} · ${d.silent ? "🔇 سکوت مشکوک" : d.online ? "آنلاین" : "آفلاین"}${d.cause_fa ? `<br>🔎 ${esc(d.cause_fa)}` : ""}${d.sims?.length ? `<br>📶 ${d.sims.map((m) => `سیم ${m.slot}${m.label ? ": " + esc(m.label) : ""}`).join(" · ")}` : ""}${d.hist?.length ? `<br>${spark(d.hist)}` : ""}</small>${mgr() ? `<div class="acts"><button data-a="bk" data-id="${d.id}" data-on="${d.is_backup ? 0 : 1}">${d.is_backup ? "لغو پشتیبان" : "🛡 تعیین به‌عنوان پشتیبان"}</button></div>` : ""}</div>`; }).join("");
+    const rows = items.map((x) => `<tr class="${x.level === "bad" ? "blink" : ""}"><td>${ago(secAgo(x.received_at))} پیش</td><td>${esc(x.sender)}${x.sim_slot ? ` <span class="tag">📶 سیم ${x.sim_slot}</span>` : ""}</td><td>${money(x.parsed_amount)}</td><td>${x.parsed_card_last4 ? "…" + x.parsed_card_last4 : "—"}</td><td>${journey(x)}</td>
+      <td>${tag(x.status)}${x.why ? `<br><small>${esc(x.why)}</small>` : ""}${x.hint ? `<br><small>👑 <b>${esc(x.hint.title_fa)}</b>: ${esc(x.hint.reason_fa)}${x.hint.actions_fa?.[0] ? `<br>👉 ${esc(x.hint.actions_fa[0])}` : ""}${x.hint.suggest_order ? `<br>💡 سفارش پیشنهادی: ${esc(x.hint.suggest_order.short_id)}` : ""}</small>` : ""}</td><td><div class="acts"><button data-a="msg" data-id="${x.id}">📋 پیام مشتری</button>${x.status === "confirmed" ? `<button data-a="rcpt" data-id="${x.id}">🧾 رسید</button>` : ""}${mgr() ? `<button data-a="raw" data-id="${x.id}">متن خام</button>${!x.order && ["needs_review", "recorded", "received"].includes(x.status) ? `<button class="pri" data-a="confirm" data-id="${x.id}">✅ تأیید دستی</button>` : ""}${x.fw && x.fw.state !== "delivered" ? `<button data-a="resend" data-fw="${x.fw.id}">🤖 ارسال دوباره</button>` : ""}` : ""}</div></td></tr>`).join("");
+    v.innerHTML = `<div class="chips"><span class="chip">🚨 مشکل‌دار <b>${r.summary.bad}</b></span><span class="chip">⚠️ نیازمند توجه <b>${r.summary.warn}</b></span><span class="chip">✅ سالم <b>${r.summary.ok}</b></span>${(r.pulse ?? []).filter((p) => p.status !== "quiet").map((p) => `<span class="chip" title="نبض فروش: تعداد پرداخت تأییدشده‌ی ۱ ساعت اخیر در مقایسه با همین ساعت در ۶ هفته‌ی قبل" style="${p.status === "drop" ? "color:var(--bad)" : p.status === "spike" ? "color:var(--warn)" : ""}">${p.status === "drop" ? "📉" : p.status === "spike" ? "📈" : "📊"} ${esc(p.name)}: ${p.observed}${p.expected != null ? ` از ≈${p.expected}` : ""} · ${{ drop: "افت", spike: "جهش", ok: "عادی", learning: "در حال یادگیری" }[p.status] ?? ""}</span>`).join("")}${sc}${failover ? `<span class="chip" style="color:var(--warn)">🔁 گوشی پشتیبان «${esc(bkOn[0].name)}» جایگزین شده</span>` : ""}<span class="chip"><span class="dot"></span>زنده · ${new Date(r.now).toLocaleTimeString("fa-IR", { timeZone: "Asia/Tehran" })}</span></div>
+      <div class="cards" style="margin-bottom:6px">${devCards || "<div class=\"card\">دستگاه فعالی نیست.</div>"}</div>
+      <div class="wrap"><table><thead><tr><th>زمان</th><th>فرستنده</th><th>مبلغ</th><th>کارت</th><th>سفر پیامک</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${rows || `<tr><td colspan="7">هنوز پیامکی نرسیده.</td></tr>`}</tbody></table></div>
+      <div class="bar"><small>🔊 صدا:</small> <button data-a="snd" data-k="pay">پرداخت</button><button data-a="snd" data-k="big">مبلغ بزرگ</button><button data-a="snd" data-k="alert">هشدار</button> <small>مبلغ بزرگ از (ریال):</small> <input id="snd_big" type="number" min="0" step="1000000" value="${bigLimit()}" style="width:140px"> <small>${soundOn() ? "اعلان صوتی روشن است" : "برای فعال‌سازی دکمه‌ی 🔕 بالای صفحه را بزنید"}</small></div>
+      <small>۶۰ پیامک آخر · ردیف‌های قرمزِ چشمک‌زن یعنی نیاز به اقدام. صفحه خودکار تازه می‌شود (بازه در تنظیمات همین مرورگر).</small>`;
+    $("#snd_big").onchange = () => { try { localStorage.setItem("king_sound_big", String(Math.max(0, Number($("#snd_big").value) || 50000000))); } catch {} };
+    v.onclick = async (e) => { const b = e.target.closest("button[data-a]"); if (!b) return; const { a, id, fw } = b.dataset, x = items.find((i) => i.id === id);
+      if (a === "snd") return beep(b.dataset.k);
+      try {
+        if (a === "msg") { dlg(`<h3>📋 پیام آماده برای مشتری</h3><textarea id="cm">${esc(custMsg(x))}</textarea><p><button class="pri" id="cmc">کپی</button></p>`); $("#cmc").onclick = async () => { try { await navigator.clipboard.writeText($("#cm").value); $("#cmc").textContent = "✅ کپی شد"; } catch { $("#cm").select(); document.execCommand?.("copy"); } }; return; }
+        if (a === "rcpt") return receipt(x);
+        if (a === "bk") { await api("/admin/device", { id, action: b.dataset.on === "1" ? "set_backup" : "unset_backup" }); return show(); }
+        if (a === "raw") return dlg(`<pre style="white-space:pre-wrap">${esc((await api("/admin/raw", { sms_id: id })).body)}</pre>`);
+        if (a === "resend") { await api("/admin/forwarded/retry", { id: Number(fw) }); return show(); }
+        if (a === "confirm") { const os = (await api("/admin/orders?status=pending&shop_id=" + x.shop_id)).items;
+          if (!os.length) return alert("سفارش در انتظاری برای این فروشگاه نیست.");
+          dlg(`<h3>انتخاب سفارش برای تأیید</h3><p>مبلغ پیامک: ${money(x.parsed_amount)}</p><select id="ord">${os.map((o) => `<option value="${o.id}" ${o.id === x.hint?.suggest_order?.id ? "selected" : ""}>${o.short_id} — ${money(o.expected_amount)} ${o.ref ?? ""}</option>`).join("")}</select><p>⚠️ تأیید دستی ثبت و در ممیزی ذخیره می‌شود.</p><button class="pri" id="ok">تأیید نهایی</button>`);
+          $("#ok").onclick = async () => { try { await api("/admin/review", { sms_id: id, action: "confirm", order_id: $("#ord").value }); $("#dlg").close(); show(); } catch (er) { if (er.message !== "stepup_cancelled") alert("خطا: " + er.message); } }; }
+      } catch (er) { if (er.message !== "stepup_cancelled") alert("خطا: " + er.message); } };
+  },
+  async search(v) { // جستجو در متن پیامک‌ها (فقط مدیران؛ نتایج ماسک‌شده؛ در ممیزی ثبت می‌شود)
+    const ST = { confirmed: "تأییدشده", needs_review: "نیازمند بررسی", recorded: "ثبت‌شده", rejected: "ردشده", duplicate: "تکراری", received: "دریافت‌شده", error: "خطا" };
+    const th = (await api("/admin/threads?days=90")).items;
+    v.innerHTML = `<div class="bar"><input id="s_q" placeholder="مبلغ، ۴ رقم کارت، کد پیگیری یا کلمه…" style="min-width:min(300px,100%)"><select id="s_snd"><option value="">همه‌ی فرستنده‌ها</option>${th.map((t) => `<option value="${esc(t.sender)}">${esc(t.bank ?? t.sender)}</option>`).join("")}</select>
+      <select id="s_st"><option value="">همه‌ی وضعیت‌ها</option>${Object.entries(ST).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
+      از <input id="s_from" type="date"> تا <input id="s_to" type="date"> <button class="pri" id="s_go">🔎 جستجو</button></div>
+      <small>جستجو روی ۴۰۰ پیامک آخرِ فیلتر انجام می‌شود. شماره کارت ماسک است و پیام‌های رمز یک‌بارمصرف هرگز نمایش داده نمی‌شوند. هر جستجو در ممیزی ثبت می‌شود (بدون متن پرسش).</small><div id="s_res"></div>`;
+    const hl = (t, q) => { const e = esc(t); if (!q) return e; try { return e.replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`); } catch { return e; } };
+    const go = async () => {
+      const q = $("#s_q").value.trim(), b = { q, sender: $("#s_snd").value || undefined, status: $("#s_st").value || undefined, from: $("#s_from").value || undefined, to: $("#s_to").value ? $("#s_to").value + "T23:59:59" : undefined, limit: 50 };
+      try { const r = await api("/admin/search", b);
+        $("#s_res").innerHTML = (r.items.length ? `<div class="wrap"><table><thead><tr><th>زمان</th><th>فرستنده</th><th>مبلغ</th><th>وضعیت</th><th>متن (ماسک‌شده)</th></tr></thead><tbody>${r.items.map((x) => `<tr><td>${when(x.received_at)}</td><td>${esc(x.bank ?? x.sender)}${x.sim_slot ? ` <span class="tag">📶 ${x.sim_slot}</span>` : ""}</td><td>${money(x.parsed_amount)}</td><td>${tag(x.status)}</td><td><div class="msgtxt">${hl(x.text, q)}</div><small>🆔 ${esc(x.short_id)}</small></td></tr>`).join("")}</tbody></table></div>` : `<p>نتیجه‌ای پیدا نشد.</p>`) +
+          `<small>${r.items.length} نتیجه${r.truncated ? " · فقط ۴۰۰ پیامک آخر بررسی شد؛ بازه را کوچک‌تر کنید" : ""}</small>`;
+      } catch (er) { if (er.message !== "stepup_cancelled") $("#s_res").innerHTML = `<p class="bad">خطا: ${esc(er.message === "rate_limited" ? "تعداد جستجو زیاد شد؛ کمی بعد تلاش کنید." : er.message)}</p>`; }
+    };
+    $("#s_go").onclick = go; $("#s_q").onkeydown = (e) => { if (e.key === "Enter") go(); };
+  },
+  async threads(v) { // گفتگوها: پیامک‌ها بر اساس فرستنده؛ برای مدیران با متن (ماسک‌شده)
+    const days = Number(v.dataset.days || 30), r = await api(`/admin/threads?days=${days}`), canText = ["owner", "shop_admin"].includes(ROLE), sel = v.dataset.sel || "";
+    v.innerHTML = `<div class="bar"><select id="th_d">${[7, 30, 90].map((d) => `<option value="${d}" ${d === days ? "selected" : ""}>${d} روز اخیر</option>`).join("")}</select><small>${r.items.length} فرستنده</small></div>
+      <div class="th"><div class="tl">${r.items.map((t) => `<button data-s="${esc(t.sender)}" class="${t.sender === sel ? "on" : ""}"><b>${esc(t.bank ?? t.sender)}</b>${t.bank ? ` <small>${esc(t.sender)}</small>` : ""}<br><small>${t.count} پیامک · تأییدشده ${money(t.confirmed_amount)}${t.review ? ` · ⚠️ ${t.review} بررسی` : ""}<br>${when(t.last_at)}</small></button>`).join("") || "<p>پیامکی نیست.</p>"}</div>
+      <div id="th_chat" class="chat"><small>${canText ? "یک فرستنده را انتخاب کنید." : "نمایش متن فقط برای مدیران است."}</small></div></div>`;
+    $("#th_d").onchange = () => { v.dataset.days = $("#th_d").value; show(); };
+    v.onclick = async (e) => { const b = e.target.closest("button[data-s]"); if (!b || !canText) return; v.dataset.sel = b.dataset.s; v.querySelectorAll(".tl button").forEach((x) => x.classList.toggle("on", x === b));
+      try { const m = await api("/admin/search", { sender: b.dataset.s, limit: 50 });
+        $("#th_chat").innerHTML = m.items.slice().reverse().map((x) => `<div class="bub"><div class="msgtxt">${esc(x.text)}</div><small>${when(x.received_at)} · ${tag(x.status)} ${x.parsed_amount ? "· " + money(x.parsed_amount) : ""}${x.sim_slot ? " · 📶 سیم " + x.sim_slot : ""}</small></div>`).join("") || "<small>پیامی نیست.</small>";
+        const c = $("#th_chat"); c.scrollTop = c.scrollHeight;
+      } catch (er) { if (er.message !== "stepup_cancelled") alert("خطا: " + er.message); } };
+  },
+  async compare(v) { // آمار مقایسه‌ای بانک‌ها، گوشی‌ها و فروشگاه‌ها
+    const days = Number(v.dataset.days || 7), r = await api(`/admin/stats/compare?days=${days}`), lag = (s2) => s2 == null ? "—" : s2 < 90 ? s2 + " ثانیه" : Math.round(s2 / 60) + " دقیقه";
+    const tbl = (title, rows) => rows.length ? `<h4>${title}</h4>` + table([["نام", (x) => esc(x.label)], ["پیامک", (x) => `<div>${x.count}</div><div class="bar2"><i style="width:${Math.round((x.count / Math.max(...rows.map((y) => y.count))) * 100)}%"></i></div>`, (x) => x.count],
+      ["تأییدشده", (x) => x.confirmed], ["مبلغ تأییدشده", (x) => money(x.confirmed_amount)], ["تطبیق خودکار", (x) => x.auto_rate == null ? "—" : `${x.auto_rate}٪`], ["نیازمند بررسی", (x) => x.review], ["میانگین تأخیر رسیدن", (x) => lag(x.avg_lag_sec)]], rows) : "";
+    v.innerHTML = `<div class="bar"><select id="cm_d">${[7, 30, 90].map((d) => `<option value="${d}" ${d === days ? "selected" : ""}>${d} روز اخیر</option>`).join("")}</select><small>${r.total} پیامک</small></div>` + (tbl("🏦 بانک‌ها", r.banks) + tbl("📱 گوشی‌ها", r.devices) + tbl("🏪 فروشگاه‌ها", r.shops) || "<p>داده‌ای نیست.</p>") +
+      `<small>تأخیر = فاصله‌ی دریافت پیامک روی گوشی تا رسیدن به سرور (بیش از ۱ ساعت، یعنی صف آفلاین، حساب نمی‌شود). تطبیق خودکار = پیامک‌هایی که بدون دخالت انسان به سفارش خوردند.</small>`;
+    $("#cm_d").onchange = () => { v.dataset.days = $("#cm_d").value; show(); };
+  },
+  async channels(v) { // کانال‌های خروجی: Slack / Bark / وب‌هوک عمومی؛ آدرس هرگز دوباره نمایش داده نمی‌شود
+    const r = await api("/admin/channels"), KIND = { slack: "Slack", bark: "Bark (آیفون)", webhook: "وب‌هوک عمومی" }, ST = { confirmed: "تأییدشده", needs_review: "نیازمند بررسی", recorded: "ثبت‌شده", rejected: "ردشده", duplicate: "تکراری", received: "دریافت‌شده", error: "خطا" };
+    const ERR = { https_required: "آدرس باید با https شروع شود.", private_host: "آدرس داخلی/خصوصی مجاز نیست.", slack_url_required: "آدرس Slack باید https://hooks.slack.com/services/… باشد.", unknown_placeholder: "در قالب جانگهدار ناشناخته هست.", bad_placeholder: "قالب «{{» ناتمام دارد.", template_too_long: "قالب بیش از ۵۰۰ نویسه است.", invalid_url: "آدرس معتبر نیست.", invalid_name: "نام لازم است (حداکثر ۶۰).", max_channels_reached: "حداکثر ۱۰ کانال برای هر فروشگاه.", shop_id_required: "فروشگاه را انتخاب کنید." };
+    const fsum = (f) => [f.senders?.length ? "فرستنده: " + f.senders.join("،") : "", f.statuses?.length ? "وضعیت: " + f.statuses.map((x) => ST[x] ?? x).join("،") : "", f.sims?.length ? "سیم " + f.sims.join("،") : "", f.min_amount ? "حداقل " + money(f.min_amount) : "", f.include?.length ? "شامل: " + f.include.join("،") : "", f.exclude?.length ? "بدون: " + f.exclude.join("،") : "", f.hours ? `ساعت ${f.hours.from}–${f.hours.to}` : ""].filter(Boolean).join(" · ") || "همه‌ی پیامک‌ها";
+    v.innerHTML = `<div class="bar"><button class="pri" id="chn">➕ کانال جدید</button><small>پیامک‌های بانکی را به Slack، Bark یا وب‌هوک شما می‌فرستد. شماره کارت همیشه ماسک و رمز یک‌بارمصرف همیشه حذف است؛ متن پیامک فقط وقتی می‌رود که در قالب <code>{{body}}</code> بنویسید.</small></div>` +
+      table([["نام", (c) => esc(c.name)], ["نوع", (c) => KIND[c.kind] ?? c.kind], ["میزبان", (c) => `<code>${esc(c.host)}</code>`], ["فیلتر", (c) => `<small>${esc(fsum(c.filters ?? {}))}</small>`],
+        ["وضعیت", (c) => `${c.is_active ? tag("confirmed", { confirmed: "فعال" }) : `<span class="tag bad">غیرفعال</span>`}${c.last_status ? `<br><small>آخرین: ${esc(c.last_status)}${c.fail_count ? ` · ${c.fail_count} شکست` : ""}</small>` : ""}`],
+        ["", (c) => `<div class="acts"><button data-a="test" data-id="${c.id}">🧪 تست</button><button data-a="edit" data-id="${c.id}">✏️ ویرایش</button><button data-a="tog" data-id="${c.id}" data-on="${c.is_active ? 0 : 1}">${c.is_active ? "غیرفعال" : "فعال"}</button><button class="bad" data-a="del" data-id="${c.id}">حذف</button></div>`, () => ""]], r.items) +
+      `<small>${r.items.length} کانال · ایمیل پشتیبانی نمی‌شود (سرور SMTP ندارد)؛ برای ایمیل از وب‌هوک و یک سرویس واسط استفاده کنید.</small>`;
+    const guard = async (fn) => { try { return await fn(); } catch (er) { if (er.message !== "stepup_cancelled") alert("خطا: " + (ERR[er.message] ?? er.message)); } };
+    const form = async (c) => {
+      const shops = ROLE === "owner" && !c ? (await api("/admin/shops")).items : [], f = c?.filters ?? {};
+      dlg(`<h3>${c ? "ویرایش کانال" : "کانال جدید"}</h3>
+        ${shops.length ? `<p>فروشگاه: <select id="c_shop">${shops.map((s2) => `<option value="${s2.id}">${esc(s2.name)}</option>`).join("")}</select></p>` : ""}
+        <p>نام: <input id="c_name" value="${esc(c?.name ?? "")}" maxlength="60"> نوع: <select id="c_kind" ${c ? "disabled" : ""}>${Object.entries(KIND).map(([k, t]) => `<option value="${k}" ${c?.kind === k ? "selected" : ""}>${t}</option>`).join("")}</select></p>
+        <p>آدرس (https): <input id="c_url" style="width:100%" dir="ltr" placeholder="${c ? "خالی = بدون تغییر آدرس" : "https://hooks.slack.com/services/… یا https://api.day.app/KEY"}"></p>
+        <p>قالب پیام (خالی = «${esc(r.default_template)}»):<br><textarea id="c_tpl" dir="auto" style="width:100%;min-height:70px">${esc(c?.template ?? "")}</textarea><br>${r.placeholders.map((p2) => `<button type="button" class="ph" data-p="${p2}">{{${p2}}}</button>`).join(" ")}</p>
+        <p>پیش‌نمایش: <b id="c_prev"></b></p>
+        <details><summary>فیلترها (اختیاری)</summary>
+          <p>فرستنده‌ها (با کاما): <input id="f_snd" value="${esc((f.senders ?? []).join(","))}"></p>
+          <p>وضعیت: ${Object.entries(ST).map(([k, t]) => `<label><input type="checkbox" class="f_st" value="${k}" ${f.statuses?.includes(k) ? "checked" : ""}> ${t}</label>`).join(" ")}</p>
+          <p>سیم‌کارت: <label><input type="checkbox" class="f_sim" value="1" ${f.sims?.includes(1) ? "checked" : ""}> ۱</label> <label><input type="checkbox" class="f_sim" value="2" ${f.sims?.includes(2) ? "checked" : ""}> ۲</label> · حداقل مبلغ (ریال): <input id="f_min" type="number" min="0" value="${f.min_amount ?? ""}" style="width:130px"></p>
+          <p>شامل کلیدواژه (با کاما): <input id="f_inc" value="${esc((f.include ?? []).join(","))}"> بدون کلیدواژه: <input id="f_exc" value="${esc((f.exclude ?? []).join(","))}"></p>
+          <p>فقط ساعت (تهران) از <input id="f_h1" type="number" min="0" max="23" value="${f.hours?.from ?? ""}" style="width:60px"> تا <input id="f_h2" type="number" min="0" max="23" value="${f.hours?.to ?? ""}" style="width:60px"> (خالی = همیشه؛ بازه‌ی شبانه مثل ۲۲ تا ۶ مجاز است)</p></details>
+        <p><button class="pri" id="c_save">ذخیره</button></p>`);
+      const SAMPLE = { sender: "BANKNAME", amount: "1٬500٬000 ریال", card: "…1234", time: "۱۴:۳۰", date: "۱۴۰۵/۹/۱۵", body: "واریز ۱٬۵۰۰٬۰۰۰ ریال کارت ••••-1234", device: "گوشی-اصلی", sim: " · 📶 سیم 1", status: "✅ تأیید شد", result: "تطبیق خودکار", id: "abcd1234", order: "ord1" };
+      const prev = () => { $("#c_prev").textContent = ($("#c_tpl").value.trim() || r.default_template).replace(/\{\{\s*([^{}]*?)\s*\}\}/g, (_m, k) => SAMPLE[k] ?? "⚠"); };
+      $("#c_tpl").oninput = prev; prev();
+      document.querySelectorAll("#dlg .ph").forEach((b) => b.onclick = () => { const t = $("#c_tpl"); t.setRangeText(`{{${b.dataset.p}}}`, t.selectionStart, t.selectionEnd, "end"); t.focus(); prev(); });
+      $("#c_save").onclick = () => guard(async () => {
+        const list = (id) => $(id).value.split(/[,،]/).map((x) => x.trim()).filter(Boolean), h1 = $("#f_h1").value, h2 = $("#f_h2").value;
+        const filters = { senders: list("#f_snd"), statuses: [...document.querySelectorAll(".f_st:checked")].map((x) => x.value), sims: [...document.querySelectorAll(".f_sim:checked")].map((x) => Number(x.value)), include: list("#f_inc"), exclude: list("#f_exc"), ...($("#f_min").value ? { min_amount: Number($("#f_min").value) } : {}), ...(h1 !== "" && h2 !== "" ? { hours: { from: Number(h1), to: Number(h2) } } : {}) };
+        const b = { name: $("#c_name").value, template: $("#c_tpl").value.trim(), filters };
+        if ($("#c_url").value.trim()) b.url = $("#c_url").value.trim();
+        if (c) await api("/admin/channels/update", { id: c.id, ...b }); else await api("/admin/channels", { kind: $("#c_kind").value, ...b, ...($("#c_shop") ? { shop_id: $("#c_shop").value } : {}) });
+        $("#dlg").close(); show();
+      });
+    };
+    $("#chn").onclick = () => form(null);
+    v.onclick = (e) => { const b = e.target.closest("button[data-a]"); if (!b) return; const { a, id } = b.dataset, c = r.items.find((x) => x.id === id);
+      guard(async () => {
+        if (a === "edit") return form(c);
+        if (a === "test") { const t = await api("/admin/channels/test", { id }); alert(t.delivered ? "✅ پیام آزمایشی رسید." : "❌ ارسال نشد: " + (t.error ?? t.status)); return show(); }
+        if (a === "tog") { await api("/admin/channels/update", { id, is_active: b.dataset.on === "1" }); return show(); }
+        if (a === "del" && confirm(`کانال «${c.name}» حذف شود؟`)) { await api("/admin/channels/delete", { id }); return show(); }
+      }); };
+  },
+  async sms(v) {
+    v.innerHTML = `<div class="bar"><select id="f_st"><option value="">همه وضعیت‌ها</option>${Object.entries(ST).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
+      <input id="f_se" placeholder="فرستنده"><input id="f_am" type="number" placeholder="مبلغ (ریال)"><input id="f_fr" type="date"><input id="f_to" type="date">
+      <button class="pri" id="go">جستجو</button><button id="exp">خروجی CSV</button>${mgr() ? `<button id="expsv" title="همه‌ی ردیف‌های مطابق فیلتر، مستقیم از سرور">📥 خروجی کامل (سرور)</button>` : ""}<button onclick="print()">چاپ</button></div><div id="t"></div>`;
+    let rows = [], off = 0;
+    const go = async () => {
+      const p = new URLSearchParams({ limit: STEP, offset: off });
+      [["f_st", "status"], ["f_se", "sender"], ["f_am", "amount"]].forEach(([i, k]) => $("#" + i).value && p.set(k, $("#" + i).value));
+      if ($("#f_fr").value) p.set("from", $("#f_fr").value + "T00:00:00+03:30");
+      if ($("#f_to").value) p.set("to", $("#f_to").value + "T23:59:59+03:30");
+      const r = await api("/admin/sms?" + p); rows = r.items;
+      $("#t").innerHTML = table(mgr() ? smsCols.concat([["رخدادها", (r) => `<button data-ev="${r.id}">نمایش</button>`, () => ""]]) : smsCols, rows) + pagerHtml(off, r.has_more);
+    };
+    $("#t").onclick = async (e) => { const pg = e.target.dataset.pg; if (pg) { off = Math.max(0, off + STEP * Number(pg)); return go(); } const id = e.target.dataset.ev; if (!id) return;
+      const { items } = await api("/admin/events?sms_id=" + id);
+      dlg(`<h3>زنجیره رویدادها</h3>` + table([["زمان", (r) => when(r.created_at)], ["رخداد", (r) => esc(r.type)], ["عامل", (r) => esc(r.actor ?? "دستگاه/سیستم")], ["جزئیات", (r) => esc(JSON.stringify(r.detail ?? {}))]], items)); };
+    $("#go").onclick = () => { off = 0; go(); }; $("#exp").onclick = () => csv("sms-" + Date.now(), smsCols, rows);
+    if ($("#expsv")) $("#expsv").onclick = () => serverExport("sms", { status: $("#f_st").value, from: $("#f_fr").value, to: nextDay($("#f_to").value) }).catch((e) => alert("خطا: " + e.message));
+    await go();
+  },
+  async review(v) {
+    const { items } = await api("/admin/sms?status=needs_review&limit=100");
+    const cols = smsCols.slice(0, 4).concat([["علت", (r) => tag(r.match_result, RES)], ["عملیات", (r) => mgr() ? `<div class="acts"><button data-a="raw" data-id="${r.id}">متن خام</button> <button class="pri" data-a="confirm" data-id="${r.id}">تأیید</button> <button class="bad" data-a="reject" data-id="${r.id}">رد</button></div>` : "—"]]);
+    v.innerHTML = table(cols, items);
+    v.onclick = async (e) => {
+      const { a, id } = e.target.dataset; if (!a) return;
+      try {
+        if (a === "raw") return dlg(`<pre style="white-space:pre-wrap">${esc((await api("/admin/raw", { sms_id: id })).body)}</pre>`);
+        if (a === "reject") { if (!confirm("پیامک رد شود؟")) return; await api("/admin/review", { sms_id: id, action: "reject" }); return show(); }
+        const sms = items.find((x) => x.id === id);
+        const os = (await api("/admin/orders?status=pending&shop_id=" + sms.shop_id)).items;
+        dlg(`<h3>انتخاب سفارش برای تأیید</h3><p>مبلغ پیامک: ${money(sms.parsed_amount)}</p><select id="ord">${os.map((o) => `<option value="${o.id}">${o.short_id} — ${money(o.expected_amount)} ${o.ref ?? ""}</option>`).join("")}</select>
+          <p>⚠️ تأیید دستی ثبت و در ممیزی ذخیره می‌شود.</p><button class="pri" id="ok">تأیید نهایی</button>`);
+        $("#ok").onclick = async () => { try { await api("/admin/review", { sms_id: id, action: "confirm", order_id: $("#ord").value }); $("#dlg").close(); show(); } catch (er) { alert("خطا: " + er.message); } };
+      } catch (er) { alert("خطا: " + er.message); }
+    };
+  },
+  async orders(v) {
+    let off = 0;
+    const draw = async () => {
+      const r = await api(`/admin/orders?limit=${STEP}&offset=${off}`);
+      v.innerHTML = (mgr() ? `<div class="bar"><input id="oa" type="number" placeholder="مبلغ (ریال)"><input id="oc" placeholder="۴ رقم کارت (اختیاری)" maxlength="4"><input id="or" placeholder="مرجع سفارش (اختیاری)"><button class="pri" id="oadd">ایجاد سفارش</button><button id="oexp" title="همه‌ی سفارش‌ها، مستقیم از سرور">📥 خروجی کامل (سرور)</button></div>` : "") +
+        table([["شناسه", (x) => `<code>${x.short_id}</code>`], ["مرجع", (x) => esc(x.ref)], ["مبلغ قابل پرداخت", (x) => money(x.expected_amount) + (x.base_amount && Number(x.base_amount) !== Number(x.expected_amount) ? `<br><small>اصلی ${money(x.base_amount)} (+${(Number(x.expected_amount) - Number(x.base_amount)).toLocaleString("fa-IR")})</small>` : "")], ["کارت", (x) => x.card_last4 ? "…" + x.card_last4 : "—"], ["وضعیت", (x) => tag(x.status)], ["ایجاد", (x) => when(x.created_at)], ["انقضا", (x) => when(x.expires_at)], ["", (x) => mgr() && x.status === "pending" ? `<button class="bad" data-c="${x.id}">لغو</button>` : ""]], r.items) + pagerHtml(off, r.has_more);
+      if ($("#oexp")) $("#oexp").onclick = () => serverExport("orders").catch((e) => alert("خطا: " + e.message));
+      if ($("#oadd")) $("#oadd").onclick = async () => { try { await api("/admin/orders", { amount: Number($("#oa").value), card_last4: $("#oc").value || undefined, ref: $("#or").value || undefined }); off = 0; draw(); } catch (e) { alert("خطا: " + e.message); } };
+    };
+    v.onclick = async (e) => {
+      const pg = e.target.dataset.pg; if (pg) { off = Math.max(0, off + STEP * Number(pg)); return draw(); }
+      const c = e.target.dataset.c; if (c && confirm("سفارش لغو شود؟")) { await api("/admin/orders/cancel", { order_id: c }); draw(); }
+    };
+    await draw();
+  },
+  async devices(v) {
+    const draw = async () => {
+      let r = await api(`/admin/devices?limit=${STEP}&offset=${PG.devices}`);
+      if (!r.items.length && PG.devices) { PG.devices = Math.max(0, PG.devices - STEP); r = await api(`/admin/devices?limit=${STEP}&offset=${PG.devices}`); }
+      v.innerHTML = (mgr() ? `<div class="bar"><button class="pri" id="nc">🔑 کد جفت‌سازی جدید</button></div>` : "") + table([
+        ["شناسه", (r) => `<code>${r.short_id}</code>`], ["نام", (r) => esc(r.name)], ["نوع", (r) => r.platform], ["نسخه", (r) => esc(r.app_version) + (r.outdated ? ` <span class="tag offline" title="قدیمی‌تر از حداقل نسخه مجاز">⚠ قدیمی</span>` : "")],
+        ["وضعیت", (r) => !r.is_active ? tag("rejected", { rejected: "غیرفعال/لغو" }) : r.online ? tag("online", { online: "آنلاین" }) : tag("offline", { offline: "آفلاین" })],
+        ["آخرین ارتباط", (r) => when(r.last_seen_at)], ["صف", (r) => r.queue_size], ["سلامت", (r) => healthCell(r)], ["مودم", (r) => `${esc(r.modem_status ?? "—")}${r.signal ? ` · ${r.signal} dBm` : ""}${r.last_error ? `<br><small>${esc(r.last_error)}</small>` : ""}`],
+        ["عملیات", (r) => mgr() ? `<div class="acts"><button data-a="rename" data-id="${r.id}">تغییر نام</button> <button data-a="${r.is_active ? "disable" : "enable"}" data-id="${r.id}">${r.is_active ? "غیرفعال" : "فعال"}</button> <button class="bad" data-a="revoke" data-id="${r.id}">لغو دسترسی</button></div>` : "—"]], r.items) + pagerHtml(PG.devices, r.has_more) + `<small>مجموع ${r.total} دستگاه</small>`;
+      if ($("#nc")) $("#nc").onclick = async () => { const r = await api("/admin/newcode", {}); dlg(`<h3>کد فعال‌سازی (${esc(r.shop)})</h3><div id="qr" style="text-align:center"></div><h1 style="letter-spacing:4px;direction:ltr;text-align:center">${r.code}</h1><p>یک‌بارمصرف و معتبر ۱۰ دقیقه. در برنامه اندروید «اسکن QR» را بزنید؛ در ویندوز می‌توانید کل این لینک را در کادر کد بچسبانید:</p><pre style="direction:ltr;user-select:all">${esc(r.pair_uri)}</pre>`);
+        try { const q = qrcode(0, "M"); q.addData(r.pair_uri); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }); $("#qr svg").style.cssText = "width:210px;height:210px;background:#fff;border-radius:12px;padding:6px"; } catch { $("#qr").textContent = "(QR در دسترس نیست؛ از کد یا لینک زیر استفاده کنید)"; } };
+    };
+    v._reload = draw;
+    v.onclick = async (e) => {
+      const pg = e.target.dataset.pg; if (pg) { PG.devices = Math.max(0, PG.devices + STEP * Number(pg)); return draw(); }
+      const { a, id } = e.target.dataset; if (!a || (a === "revoke" && !confirm("توکن این دستگاه برای همیشه لغو شود؟"))) return; const body = { id, action: a }; if (a === "rename") { const n = prompt("نام جدید دستگاه:"); if (!n) return; body.name = n; }
+      try { await api("/admin/device", body); } catch (er) { if (er.message !== "stepup_cancelled") alert("خطا: " + er.message); } draw();
+    };
+    await draw();
+  },
+  async queue(v) {
+    const QW = 10, QB = 50; // آستانه‌ی صف: هشدار / بحرانی
+    const cols = [["دستگاه", (r) => esc(r.name)], ["نوع", (r) => r.platform], ["وضعیت", (r) => !r.is_active ? tag("rejected", { rejected: "غیرفعال/لغو" }) : r.online ? tag("online", { online: "آنلاین" }) : tag("offline", { offline: "آفلاین" }), (r) => !r.is_active ? "غیرفعال" : r.online ? "آنلاین" : "آفلاین"],
+      ["آخرین ارتباط", (r) => when(r.last_seen_at)],
+      ["صف ارسال دستگاه", (r) => `<span class="tag ${r.queue_size >= QB ? "bad" : r.queue_size >= QW ? "warn" : ""}">${r.queue_size ?? 0}</span>`, (r) => r.queue_size ?? 0],
+      ["پیامک گیرکرده (دریافت‌شده)", (r) => r.stuck_received ? `<span class="tag warn">${r.stuck_received}</span>` : 0, (r) => r.stuck_received],
+      ["پیامک خطادار (۷ روز)", (r) => r.stuck_error ? `<span class="tag bad">${r.stuck_error}</span>` : 0, (r) => r.stuck_error],
+      ["قدیمی‌ترین معوق", (r) => r.oldest_stuck_at ? `${ago(r.oldest_stuck_age_sec)} <small>(${when(r.oldest_stuck_at)})</small>` : "—", (r) => r.oldest_stuck_at ?? ""]];
+    let rows = [];
+    const draw = async () => {
+      const r = await api("/admin/queue");
+      rows = r.items.slice().sort((a, b) => (b.queue_size || 0) - (a.queue_size || 0) || b.stuck_error + b.stuck_received - a.stuck_error - a.stuck_received);
+      const big = rows.filter((d) => d.is_active && d.queue_size >= QW).length;
+      const c = (t, b, tone = "") => `<div class="card ${tone}"><span>${t}</span><b>${b}</b></div>`;
+      v.innerHTML = `<div class="cards">${c("📥 مجموع صف دستگاه‌ها", r.totals.queue, r.totals.queue >= QB ? "bad" : r.totals.queue >= QW ? "warn" : "")}${c("⏳ گیرکرده در سرور", r.totals.stuck_received, r.totals.stuck_received ? "warn" : "")}${c("❌ خطادار (۷ روز)", r.totals.stuck_error, r.totals.stuck_error ? "bad" : "")}${c("📱 دستگاه با صف بزرگ", big, big ? "warn" : "ok")}</div>
+        <div class="bar"><button id="qe">خروجی CSV</button><small>صف ≥ ${QW} زرد و ≥ ${QB} قرمز. «گیرکرده» = پیامک «دریافت‌شده» که بیش از ۲ دقیقه پردازش نشده؛ «خطادار» = وضعیت error در ۷ روز اخیر.</small></div>` + table(cols, rows);
+      $("#qe").onclick = () => csv("queue-" + Date.now(), cols, rows);
+    };
+    v._reload = draw; await draw();
+  },
+  async modems(v) {
+    const { items } = await api("/admin/devices");
+    const rows = [], none = [];
+    for (const d of items) {
+      const m = Array.isArray(d.modem_info) ? d.modem_info : [];
+      if (!m.length) { none.push(d); continue; }
+      m.forEach((x) => rows.push({ ...x, dev: d }));
+    }
+    const MS = { ok: "سالم", error: "خطا" };
+    const cols = [["دستگاه", (r) => esc(r.dev.name), (r) => r.dev.name], ["اتصال دستگاه", (r) => r.dev.online ? tag("online", { online: "آنلاین" }) : tag("offline", { offline: "آفلاین" }), (r) => r.dev.online ? "آنلاین" : "آفلاین"],
+      ["پورت", (r) => `<code>${esc(r.port ?? "—")}</code>`, (r) => r.port ?? ""], ["نام", (r) => esc(r.name ?? "—")],
+      ["سازنده / مدل", (r) => esc([r.manufacturer, r.model].filter(Boolean).join(" / ") || "—")],
+      ["وضعیت", (r) => r.status ? tag(r.status === "ok" ? "online" : r.status === "error" ? "error" : "pending", { online: MS.ok, error: MS.error, pending: r.status }) : "—", (r) => r.status ?? ""],
+      ["سیگنال", (r) => r.signal == null ? "—" : `${r.signal} dBm`], ["پیش‌فرض", (r) => r.default ? "✔" : "—"],
+      ["آخرین دریافت", (r) => when(r.last_rx), (r) => r.last_rx ?? ""]];
+    v.innerHTML = `<div class="bar"><button id="me">خروجی CSV</button><span class="tag">${rows.length} مودم</span><small>${none.length ? `${none.length} دستگاه اطلاعات مودم ندارد (مثلاً گوشی اندروید).` : ""}</small></div>` + table(cols, rows);
+    $("#me").onclick = () => csv("modems-" + Date.now(), cols, rows);
+  },
+  async errors(v) {
+    const RK = ["trust_review", "trust_limit", "suspicious", "unparsed", "balance_check_failed", "card_mismatch", "card_unverifiable", "ambiguous_orders", "amount_over_limit", "overpaid", "possible_duplicate_payment", "order_not_pending", "order_expired", "order_cancelled"];
+    v.innerHTML = `<div class="bar"><select id="e_k"><option value="">همه‌ی خطاها و مشکل‌های تطبیق</option><option value="error">فقط وضعیت «خطا»</option><option value="result">فقط مشکل‌های تطبیق/پارس</option></select>
+      <select id="e_r"><option value="">هر نتیجه‌ی تطبیق</option>${RK.map((k) => `<option value="${k}">${RES[k] ?? k}</option>`).join("")}</select><input id="e_fr" type="date" title="از تاریخ"><input id="e_to" type="date" title="تا تاریخ">
+      <button class="pri" id="go">جستجو</button><button id="exp">خروجی CSV</button></div><div id="e_dv"></div><div id="t"></div>`;
+    const cols = smsCols.slice(0, 4).concat([["دستگاه", (r) => esc(r.device ?? "—")], ["وضعیت", (r) => tag(r.status)], ["نتیجه تطبیق", (r) => tag(r.match_result, RES)]]);
+    let off = 0, rows = [];
+    const qs = (lim, o) => { const p = new URLSearchParams({ limit: lim, offset: o }); [["e_k", "kind"], ["e_r", "result"]].forEach(([i, k]) => $("#" + i).value && p.set(k, $("#" + i).value));
+      if ($("#e_fr").value) p.set("from", $("#e_fr").value + "T00:00:00+03:30"); if ($("#e_to").value) p.set("to", $("#e_to").value + "T23:59:59.999+03:30"); return p; };
+    const go = async () => {
+      const r = await api("/admin/errors?" + qs(STEP, off)); rows = r.items;
+      $("#e_dv").innerHTML = r.devices.length ? `<h3>دستگاه‌های دارای خطا (${r.devices.length})</h3>` + table([["دستگاه", (d) => esc(d.name)], ["اتصال", (d) => d.online ? tag("online", { online: "آنلاین" }) : tag("offline", { offline: "آفلاین" })],
+        ["وضعیت مودم", (d) => tag(d.modem_status === "error" ? "error" : "pending", { error: "خطا", pending: d.modem_status ?? "—" })], ["آخرین خطا", (d) => esc(d.last_error ?? "—")], ["آخرین ارتباط", (d) => when(d.last_seen_at)]], r.devices) : "";
+      $("#t").innerHTML = `<h3>پیامک‌های خطادار و نیازمند توجه</h3>` + table(cols, rows) + pagerHtml(off, r.has_more);
+    };
+    v._reload = go;
+    $("#t").onclick = (e) => { const pg = e.target.dataset.pg; if (pg) { off = Math.max(0, off + STEP * Number(pg)); go(); } };
+    $("#go").onclick = () => { off = 0; go(); };
+    $("#exp").onclick = async () => { try { csv("errors-" + Date.now(), cols, (await api("/admin/errors?" + qs(200, 0))).items); } catch (e) { alert("خطا: " + e.message); } };
+    await go();
+  },
+  async reports(v) {
+    v.innerHTML = `<div class="bar"><button data-p="today">امروز</button><button data-p="yesterday">دیروز</button><button data-p="7d">۷ روز اخیر</button><button data-p="30d">۳۰ روز اخیر</button><label>از تاریخ: <input id="rf" type="date"></label><button class="pri" id="rg">نمایش</button></div><small id="rp"></small><h3>عملکرد دستگاه‌ها و مودم</h3><div id="r1"></div><div class="bar"><button id="e1">CSV عملکرد</button></div><h3>گزارش تأیید پرداخت</h3><div id="r2"></div><div class="bar"><button id="e2">CSV تأییدها</button><button onclick="print()">چاپ</button></div>`;
+    const c1 = [["دستگاه", (r) => esc(r.name)], ["وضعیت", (r) => !r.is_active ? "غیرفعال" : r.online ? "آنلاین" : "آفلاین"], ["پیامک", (r) => r.sms_count], ["تأییدشده", (r) => r.confirmed], ["نیازمند بررسی", (r) => r.needs_review], ["نرخ خطا", (r) => (r.error_rate * 100).toFixed(1) + "٪"], ["میانگین تأخیر ارسال (ث)", (r) => r.avg_delivery_sec ?? "—"], ["میانگین پردازش سرور (میلی‌ثانیه)", (r) => r.avg_processing_ms ?? "—"], ["مودم", (r) => esc(r.modem_status ?? "—")], ["سیگنال", (r) => r.signal ?? "—"], ["آخرین خطا", (r) => esc(r.last_error ?? "—")]];
+    const c2 = [["شناسه پیامک", (r) => `<code>${r.short_id}</code>`, (r) => r.short_id], ["سفارش", (r) => r.order ? `<code>${r.order.short_id}</code> ${esc(r.order.ref ?? "")}` : "—", (r) => r.order?.short_id ?? ""], ["مبلغ", (r) => money(r.parsed_amount)], ["کارت", (r) => r.parsed_card_last4 ? "…" + r.parsed_card_last4 : "—"], ["فرستنده", (r) => esc(r.sender)], ["دستگاه", (r) => esc(r.device ?? "—")], ["زمان دریافت", (r) => when(r.received_at)], ["زمان تأیید", (r) => when(r.processed_at)], ["نوع تأیید", (r) => tag(r.match_result, RES)]];
+    let a = [], b = [], ex = { counts: {}, items: {} };
+    v.insertAdjacentHTML("beforeend", `<h3>استثناها (لغوشده، منقضی، واریز اضافه، کارت نامنطبق)</h3><div id="r3"></div><div class="bar"><button id="e3">CSV استثناها</button></div>`);
+    const thr = (off = 0) => new Date(Date.now() + off * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Tehran" }); // تاریخ تهران
+    const at = (d) => encodeURIComponent(d + "T00:00:00+03:30");
+    const PRESETS = { today: [thr(), ""], yesterday: [thr(-1), thr()], "7d": [thr(-6), ""], "30d": [thr(-29), ""] };
+    let sel = { from: "", to: "" }, label = "از ابتدای امروز";
+    const EXC = { order_cancelled: "سفارش لغوشده", order_expired: "سفارش منقضی", overpaid: "واریز اضافه", card_mismatch: "کارت نامنطبق" };
+    const c3 = [["دسته", (r) => EXC[r.match_result] ?? r.match_result], ["شناسه پیامک", (r) => `<code>${r.short_id}</code>`, (r) => r.short_id], ["سفارش", (r) => r.order ? `<code>${r.order.short_id}</code> ${esc(r.order.ref ?? "")}` : "—", (r) => r.order?.short_id ?? ""],
+      ["مبلغ", (r) => money(r.parsed_amount)], ["مبلغ اضافه", (r) => r.surplus != null ? money(r.surplus) : "—"], ["کارت", (r) => r.parsed_card_last4 ? "…" + r.parsed_card_last4 : "—"], ["زمان", (r) => when(r.received_at)]];
+    const go = async () => {
+      const q = (sel.from ? "?from=" + sel.from + (sel.to ? "&to=" + sel.to : "") : ""), sep = q ? "&" : "?";
+      $("#rp").textContent = "بازه: " + label;
+      a = (await api("/admin/reports/devices" + q)).items; b = (await api("/admin/reports/confirmations" + q + sep + "limit=200")).items;
+      ex = await api("/admin/reports/exceptions" + q);
+      $("#r1").innerHTML = table(c1, a); $("#r2").innerHTML = table(c2, b);
+      const all = Object.keys(EXC).flatMap((k) => ex.items[k] ?? []);
+      $("#r3").innerHTML = `<div class="bar">${Object.entries(EXC).map(([k, l]) => `<span class="tag">${l}: ${ex.counts[k] ?? 0}</span>`).join(" ")}</div>` + table(c3, all) +
+        ((ex.counts && Object.values(ex.counts).some((n) => n > 100)) ? "<small>برای هر دسته حداکثر ۱۰۰ مورد نمایش داده می‌شود؛ بازه را کوچک‌تر کنید.</small>" : "");
+      ex._all = all;
+    };
+    v.querySelectorAll("button[data-p]").forEach((bt) => bt.onclick = () => { const [f, t] = PRESETS[bt.dataset.p]; sel = { from: at(f), to: t ? at(t) : "" }; label = bt.textContent; $("#rf").value = ""; go().catch((e) => alert("خطا: " + e.message)); });
+    $("#e3").onclick = () => csv("exceptions", c3, ex._all ?? []);
+    $("#rg").onclick = () => { sel = $("#rf").value ? { from: at($("#rf").value), to: "" } : { from: "", to: "" }; label = $("#rf").value ? "از " + $("#rf").value : "از ابتدای امروز"; return go(); }; $("#e1").onclick = () => csv("devices", c1, a); $("#e2").onclick = () => csv("confirmations", c2, b); await go();
+  },
+  async settings(v) {
+    const { items } = await api("/admin/settings"); const S = Object.fromEntries(items.map((i) => [i.key, i]));
+    const owner = ROLE === "owner";
+    v.innerHTML = `<div class="card"><h3>تنظیمات عمومی</h3>
+      <label><input type="checkbox" id="sb" ${S.require_balance_check?.value !== false ? "checked" : ""} ${owner ? "" : "disabled"}> کنترل مانده بانکی برای تأیید خودکار (توصیه می‌شود روشن بماند)</label>
+      <div style="margin-top:8px">مهلت پرداخت سفارش (دقیقه): <input id="ttl" type="number" min="1" max="1440" value="${S.order_ttl_minutes?.value ?? 30}" ${owner ? "" : "disabled"}></div>
+      <div style="margin-top:8px">حداقل نسخه مجاز کلاینت (مثلاً 1.2.0؛ دستگاه‌های قدیمی‌تر هشدار می‌گیرند): <input id="mv" value="${esc(S.min_client_version?.value ?? "0")}" ${owner ? "" : "disabled"} style="width:90px;direction:ltr"></div>
+<hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+      <div><label><input type="checkbox" id="fa" ${S.forward_all?.value !== false ? "checked" : ""} ${owner ? "" : "disabled"}> فوروارد همه‌ی پیام‌های بانک به ربات تلگرام</label></div>
+      <div style="margin-top:6px"><label><input type="checkbox" id="fo" ${S.forward_otp?.value === true ? "checked" : ""} ${owner ? "" : "disabled"}> ارسال متن پیام‌های «رمز یکبارمصرف / CVV2» به تلگرام <small>(⚠️ پرخطر؛ پیش‌فرض خاموش و متن آن‌ها پنهان می‌ماند)</small></label></div>
+      <div style="margin-top:10px">قالب پیام فید تلگرام (خالی = پیش‌فرض): <input id="ft" dir="auto" maxlength="500" style="width:min(520px,100%)" placeholder="💳 {{amount}} از {{sender}}{{sim}}" value="${esc(S.feed_template?.value ?? "")}" ${owner ? "" : "disabled"}><br><small>جانگهدارها: {{sender}} {{amount}} {{card}} {{time}} {{date}} {{body}} {{device}} {{sim}} {{status}} {{result}} {{id}} {{order}}</small></div>
+      <h4>👑 ظاهر پیام ربات و بانک‌ها</h4>
+      <div>عنوان بالای پیام ربات (خالی = بدون عنوان): <input id="bt" maxlength="60" style="width:min(320px,100%)" value="${esc(S.brand_title?.value ?? "👑 کینگ ولت پیامک")}" ${owner ? "" : "disabled"}></div>
+      <div style="margin-top:8px"><label><input type="checkbox" id="fsb" ${S.feed_show_balance?.value !== false ? "checked" : ""} ${owner ? "" : "disabled"}> نمایش «موجودی حساب» در پیام ربات <small>(پیشنهادی: روشن)</small></label>
+        <br><small>💡 موجودی به مدیر کمک می‌کند هر رسید را دقیق‌تر با حساب بانکی تطبیق دهد و اختلاف یا پیامک جعلی را همان لحظه ببیند، تا در رسیدها مشکلی پیش نیاید. با خاموش‌کردن، فقط نمایش آن در تلگرام و خروجی‌ها حذف می‌شود؛ کنترل مانده‌ی خودکار سرور و ارسال موجودی در وب‌هوک ربات فروش از این کلید مستقل است و همیشه فعال می‌ماند. نسخه‌ی کوتاه اپراتور/ناظر هیچ‌وقت موجودی ندارد.</small></div>
+      <div style="margin-top:8px">نام بانک‌ها (هر خط: <code>فرستنده=نام نمایشی</code>؛ موارد رایج خودکار تشخیص داده می‌شوند):<br><textarea id="bn" dir="auto" style="width:min(520px,100%);min-height:70px" placeholder="BANKNAME=بانک ملت" ${owner ? "" : "disabled"}>${esc(Object.entries(S.bank_names?.value ?? {}).map(([k, n]) => `${k}=${n}`).join("\n"))}</textarea></div>
+      <h4>🤖 پاسخ آماده برای مشتری (به ربات فروش، در فیلد reply_text وب‌هوک)</h4>
+      <small>سرور پیامکی به مشتری نمی‌فرستد؛ ربات فروشگاه همین متن را برای مشتری می‌فرستد. جانگهدارها: {amount} {order} {time}. خالی = متن پیش‌فرض.</small>
+      <div id="rp_box">${Object.entries({ confirmed: "پرداخت تأییدشد", needs_review: "در حال بررسی", unmatched: "سفارش پیدا نشد", card_mismatch: "کارت نامنطبق", ambiguous: "چند سفارش هم‌مبلغ", overpaid: "واریز اضافه", failed: "ناموفق/ردشده" }).map(([k, t]) => `<div style="margin-top:6px">${t}: <input class="rp" data-k="${k}" maxlength="300" dir="auto" style="width:min(520px,100%)" value="${esc(S.reply_templates?.value?.[k] ?? "")}" ${owner ? "" : "disabled"}></div>`).join("")}</div>
+      <h4>🧠 امتیاز اعتماد مشتری و سقف تأیید هوشمند</h4>
+      <label><input type="checkbox" id="stt" ${S.smart_trust?.value === true ? "checked" : ""} ${owner ? "" : "disabled"}> سقف تأیید خودکار هوشمند <small>(پیش‌فرض: خاموش)</small></label>
+      <br><small>🧩 برای کار کردن، ربات فروش باید هنگام ساخت سفارش فیلد <code>customer</code> (شناسه‌ی ثابت مشتری، مثلاً آیدی تلگرام) را بفرستد؛ بدون آن این قابلیت اثری ندارد. مشتری جدید نصفِ «سقف تأیید خودکار» را دارد، قابل‌اعتماد (حداقل ۵ پرداخت بی‌مشکل و امتیاز ≥ ۸۰) دو برابر آن را، و مشتری پرخطر (دو مشکل یا امتیاز زیر ۳۵) همیشه به بررسی دستی می‌رود، حتی اگر سقف عمومی نداشته باشید. دلیل هر امتیاز در تب «مشتریان» دیده می‌شود.</small>
+      <h4>📉 نبض فروش</h4>
+      <label><input type="checkbox" id="pul" ${S.pulse_alert?.value !== false ? "checked" : ""} ${owner ? "" : "disabled"}> هشدار تلگرام برای افت یا جهش غیرعادی فروش <small>(پیش‌فرض: روشن)</small></label>
+      <br><small>پرداخت‌های تأییدشده‌ی ۱ ساعت اخیر با همان ساعت و روز هفته در ۶ هفته‌ی قبل مقایسه می‌شود. افت: ≤ ۳۰٪ معمول (وقتی معمول ≥ ۵ باشد). جهش: ≥ ۳ برابر معمول و حداقل ۱۰. ساعت ۰۱ تا ۰۷ تهران و ساعت‌های کم‌تراکم هشدار نمی‌دهد.</small>
+      <h4>📤 خروجی خودکار (CSV برای Excel / Google Sheets)</h4>
+      <div>ارسال به تلگرام مدیران: <select id="ae" ${owner ? "" : "disabled"}>${[["off", "خاموش"], ["daily", "هر روز"], ["weekly", "هر شنبه"]].map(([k, t]) => `<option value="${k}" ${(S.auto_export?.value ?? "off") === k ? "selected" : ""}>${t}</option>`).join("")}</select> ساعت (تهران): <input id="ah" type="number" min="0" max="23" style="width:70px" value="${S.auto_export_hour?.value ?? 7}" ${owner ? "" : "disabled"}> <button id="aeNow" type="button">ارسال همین حالا (۷ روز)</button> <small>(بدون متن پیامک؛ راهنمای Google Sheets: docs/GOOGLE_SHEETS.md)</small></div>
+      <div style="margin-top:10px">ساعت گزارش روزانه تلگرام (۰ تا ۲۳؛ ‎-۱ = خاموش): <input id="dr" type="number" min="-1" max="23" value="${S.daily_report_hour?.value ?? 22}" ${owner ? "" : "disabled"} style="width:80px"> <button id="dgs" type="button">ارسال نمونه‌ی گزارش امروز</button> <button id="dgw" type="button">نمونه‌ی هفتگی</button> <small>(جمعه‌ها خودکار گزارش هفتگی هم می‌آید)</small></div>
+      <div style="margin-top:10px">سقف مبلغ تأیید خودکار (ریال؛ ۰ = بدون سقف): <input id="am" type="number" min="0" value="${S.auto_confirm_max_amount?.value ?? 0}" ${owner ? "" : "disabled"} style="width:170px"></div>
+      <div style="margin-top:10px">حداکثر تعداد فرستنده‌ی مجاز: <input id="ms" type="number" min="1" max="200" value="${S.max_senders?.value ?? 50}" ${owner ? "" : "disabled"} style="width:90px"></div>
+      <div class="bar">${owner ? `<button class="pri" id="sv">💾 ذخیره‌ی تنظیمات</button>` : "<small>(فقط مدیر کل می‌تواند تنظیمات را تغییر دهد)</small>"}</div>
+      <small>آخرین تغییر: ${esc(S.require_balance_check?.updated_by ?? "—")} — ${when(S.require_balance_check?.updated_at)}</small></div>
+      <div class="card"><h3>قوانین پارسر هر فرستنده (پیشرفته)</h3>
+      <small>اگر قالب پیامک بانک شما با پارسر عمومی نمی‌خواند، برای نام فرستنده قوانین بنویسید. کلیدها: credit، debit، amount، balance، card، toman (regex با گروه اول = عدد). هر کلیدی که بنویسید مرجع است؛ در صورت عدم تطابق، سرور حدس نمی‌زند و پیامک به بررسی دستی می‌رود. راهنما: docs/PARSER_RULES.md</small>
+      <textarea id="pr" rows="9" style="width:100%;direction:ltr;font-family:monospace" ${owner ? "" : "disabled"}>${esc(JSON.stringify(S.sender_patterns?.value ?? {}, null, 2))}</textarea>
+      <div class="bar">${owner ? `<button class="pri" id="sp">ذخیره قوانین</button>` : ""}</div>
+      <h4>تست روی نمونه پیامک (ذخیره نمی‌شود)</h4>
+      <div class="bar"><input id="ts" placeholder="نام فرستنده"></div>
+      <textarea id="tt" rows="4" style="width:100%" placeholder="متن نمونه پیامک (شماره کارت را مخفی کنید)"></textarea>
+      <div class="bar"><button id="tb">تست پارسر</button></div><pre id="to"></pre></div><div id="shp"></div><div id="sec"></div><div id="ret"></div><div id="stf"></div>`;
+    renderShops(S, owner).catch((e) => ($("#shp").innerHTML = `<div class="card">خطا: ${esc(errText(e))}</div>`)); renderSecurity(S, owner).catch(() => {}); renderRetention(S, owner);
+    $("#tb").onclick = async () => {
+      let all; try { all = JSON.parse($("#pr").value || "{}"); } catch { return alert("JSON قوانین نامعتبر است."); }
+      try { const r = await api("/admin/parser-test", { sender: $("#ts").value, text: $("#tt").value, rules: all[$("#ts").value.trim().toUpperCase()] ?? {} }); $("#to").textContent = JSON.stringify(r.parsed, null, 2) + (r.used_custom_rules ? "\n(قوانین اختصاصی اعمال شد)" : "\n(پارسر عمومی)"); }
+      catch (e) { $("#to").textContent = "خطا: " + e.message; }
+    };
+    if (owner) $("#sp").onclick = async () => { try { await api("/admin/settings", { key: "sender_patterns", value: JSON.parse($("#pr").value || "{}") }); alert("قوانین ذخیره شد."); } catch (e) { alert("خطا: " + e.message); } };
+    if ($("#aeNow")) $("#aeNow").onclick = async () => { try { const shops = ROLE === "owner" ? (await api("/admin/shops")).items : [{ id: undefined }]; let n = 0; for (const sh of shops) n += (await api("/admin/export/run", { shop_id: sh.id, days: 7 })).rows; alert(n ? `خروجی (${n} تراکنش) به تلگرام مدیران ارسال شد.` : "در این بازه تراکنشی نبود."); } catch (e) { if (e.message !== "stepup_cancelled") alert("خطا: " + e.message); } };
+    for (const [id, kind] of [["#dgs", "daily"], ["#dgw", "weekly"]]) if ($(id)) $(id).onclick = async () => { try { const r = await api("/admin/digest/send", { kind }); alert(`ارسال شد (${r.sent} فروشگاه). تلگرام را ببینید.`); } catch (e) { if (e.message !== "stepup_cancelled") alert("خطا: " + e.message); } };
+    if (owner) {
+      $("#sv").onclick = async () => { try { await api("/admin/settings", { key: "require_balance_check", value: $("#sb").checked }); await api("/admin/settings", { key: "order_ttl_minutes", value: Number($("#ttl").value) }); await api("/admin/settings", { key: "min_client_version", value: ($("#mv").value.trim() || "0") });
+        await api("/admin/settings", { key: "forward_all", value: $("#fa").checked }); await api("/admin/settings", { key: "forward_otp", value: $("#fo").checked }); await api("/admin/settings", { key: "feed_template", value: $("#ft").value.trim() });
+        await api("/admin/settings", { key: "brand_title", value: $("#bt").value.trim() }); await api("/admin/settings", { key: "feed_show_balance", value: $("#fsb").checked });
+        await api("/admin/settings", { key: "bank_names", value: Object.fromEntries($("#bn").value.split("\n").map((l) => l.split("=")).filter((p) => p.length >= 2 && p[0].trim() && p.slice(1).join("=").trim()).map((p) => [p[0].trim().toUpperCase(), p.slice(1).join("=").trim()])) });
+        await api("/admin/settings", { key: "reply_templates", value: Object.fromEntries([...document.querySelectorAll(".rp")].filter((i) => i.value.trim()).map((i) => [i.dataset.k, i.value.trim()])) });
+        await api("/admin/settings", { key: "smart_trust", value: $("#stt").checked }); await api("/admin/settings", { key: "pulse_alert", value: $("#pul").checked });
+        await api("/admin/settings", { key: "auto_export", value: $("#ae").value }); await api("/admin/settings", { key: "auto_export_hour", value: Number($("#ah").value) });
+        await api("/admin/settings", { key: "daily_report_hour", value: Number($("#dr").value) }); await api("/admin/settings", { key: "auto_confirm_max_amount", value: Number($("#am").value) });
+        await api("/admin/settings", { key: "max_senders", value: Number($("#ms").value) }); alert("ذخیره شد."); } catch (e) { alert("خطا: " + e.message); } };
+      const st = (await api("/admin/staff")).items, sh = (await api("/admin/shops")).items;
+      $("#stf").innerHTML = `<div class="card"><h3>کاربران و نقش‌ها</h3>` + table([["ایمیل", (r) => esc(r.email)], ["نقش", (r) => r.role], ["فروشگاه", (r) => r.shop_id ? esc(sh.find((x) => x.id === r.shop_id)?.name ?? "؟") : "همه"], ["", (r) => `<button class="bad" data-u="${r.user_id}">حذف</button>`]], st) +
+        `<div class="bar"><input id="ue" type="email" placeholder="ایمیل"><input id="up" type="password" placeholder="رمز (حداقل ۱۰ کاراکتر)"><select id="ur"><option value="viewer">فقط مشاهده</option><option value="operator">اپراتور</option><option value="shop_admin">مدیر فروشگاه</option><option value="owner">مدیر کل</option></select><select id="us"><option value="">همه فروشگاه‌ها</option>${sh.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><button class="pri" id="ua">افزودن کاربر</button></div></div>`;
+      $("#ua").onclick = async () => { try { await api("/admin/staff", { email: $("#ue").value, password: $("#up").value, role: $("#ur").value, shop_id: $("#us").value || null }); show(); } catch (e) { alert("خطا: " + e.message); } };
+      $("#stf").onclick = async (e) => { const u = e.target.dataset.u; if (u && confirm("کاربر حذف شود؟")) { try { await api("/admin/staff/delete", { user_id: u }); show(); } catch (er) { alert("خطا: " + er.message); } } };
+    }
+  },
+  async senders(v) {
+    const [{ items }, cand] = await Promise.all([api("/admin/senders"), api("/admin/senders/candidates")]);
+    v.innerHTML = `<div class="card"><h3>🏦 فرستنده‌های مجاز (${items.length})</h3>
+      <small>فقط پیامک این فرستنده‌ها پردازش می‌شود و همه‌ی پیام‌هایشان (واریز، برداشت، مانده، …) به ربات تلگرام فوروارد می‌شود. سقف تعداد در «تنظیمات» قابل تغییر است.</small>
+      ${items.length ? table([["فرستنده", (r) => `<code>${esc(r.sender)}</code>`], ["نام بانک", (r) => esc(r.label ?? "—")], ["", (r) => mgr() ? `<button class="bad" data-s="${esc(r.sender)}">حذف</button>` : ""]], items) : ""}
+      ${mgr() ? `<div class="bar"><input id="ns" placeholder="نام یا شماره فرستنده (مثلاً BANKNAME)"><input id="nl" list="banks" placeholder="نام بانک (اختیاری)"><button class="pri" id="add">افزودن</button></div>` : ""}</div>
+      <div class="card"><h3>📡 فرستنده‌های پیداشده در گوشی‌ها و مودم‌ها (${cand.items.length})</h3>
+      <small>در برنامه اندروید، دکمه «یافتن فرستنده‌های بانکی» را بزنید تا نام فرستنده‌های سرویس اینجا ظاهر شود (فقط نام و تعداد؛ متن پیامک ارسال نمی‌شود). سپس همه یا چند تا را یک‌جا انتخاب کنید.</small>
+      ${cand.items.length ? `<div class="bar"><label><input type="checkbox" id="all"> انتخاب همه</label>${mgr() ? `<button class="pri" id="addsel">➕ افزودن انتخاب‌شده‌ها</button><button id="dis">نادیده گرفتن</button>` : ""}</div>` +
+        table([["", (r) => `<input type="checkbox" class="cs" value="${esc(r.sender)}">`], ["فرستنده", (r) => `<code>${esc(r.sender)}</code>`], ["دیده‌شده", (r) => r.seen_count], ["آخرین بار", (r) => when(r.last_seen)], ["نام بانک", (r) => `<input class="cl" data-s="${esc(r.sender)}" list="banks" placeholder="انتخاب بانک">`]], cand.items) : `<p>موردی نیست.</p>`}</div>${bankList}`;
+    const sel = () => [...v.querySelectorAll(".cs:checked")].map((x) => x.value);
+    if ($("#add")) $("#add").onclick = async () => { try { await api("/admin/senders", { sender: $("#ns").value, label: $("#nl").value || undefined }); show(); } catch (e) { alert(e.message === "max_senders_reached" ? "به سقف تعداد فرستنده رسیده‌اید (تنظیمات ← حداکثر فرستنده)." : "خطا: " + e.message); } };
+    if ($("#all")) $("#all").onchange = (e) => v.querySelectorAll(".cs").forEach((x) => (x.checked = e.target.checked));
+    if ($("#addsel")) $("#addsel").onclick = async () => {
+      const list = sel(); if (!list.length) return alert("ابتدا حداقل یک مورد را انتخاب کنید.");
+      const label = (s) => v.querySelector(`.cl[data-s="${s}"]`)?.value || undefined;
+      try { const r = await api("/admin/senders/bulk", { senders: list.map((s) => ({ sender: s, label: label(s) })) }); alert(`${r.added} فرستنده افزوده شد` + (r.skipped ? `، ${r.skipped} مورد رد شد` : "") + (r.limit_reached ? "\n⚠️ به سقف تعداد رسیدید (تنظیمات ← حداکثر فرستنده)." : "")); show(); } catch (e) { alert("خطا: " + e.message); }
+    };
+    if ($("#dis")) $("#dis").onclick = async () => { const list = sel(); if (list.length) { await api("/admin/senders/dismiss", { senders: list }); show(); } };
+    v.onclick = async (e) => { const x = e.target.dataset.s; if (x && e.target.classList.contains("bad") && confirm("حذف شود؟")) { await api("/admin/senders/delete", { sender: x }); show(); } };
+  },
+  async audit(v) {
+    let off = 0;
+    const draw = async () => {
+      const r = await api(`/admin/audit?limit=${STEP}&offset=${off}`);
+      v.innerHTML = table([["زمان", (x) => when(x.created_at)], ["رخداد", (x) => esc(x.type)], ["عامل", (x) => esc(x.actor ?? "—")], ["پیامک", (x) => esc((x.sms_id ?? "").slice(0, 8))], ["جزئیات", (x) => esc(JSON.stringify(x.detail ?? {}))]], r.items) + pagerHtml(off, r.has_more);
+    };
+    v.onclick = (e) => { const pg = e.target.dataset.pg; if (pg) { off = Math.max(0, off + STEP * Number(pg)); draw(); } };
+    await draw();
+  },
+};
+function dlg(html) { const d = $("#dlg"); d.innerHTML = html + `<p><button onclick="this.closest('dialog').close()">بستن</button></p>`; d.showModal(); }
+
+function loginMode(email) { $("#plogin").classList.toggle("hide", email); $("#login").classList.toggle("hide", !email); }
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  const has = !!(PTOK || session); PANEL = !!PTOK;
+  $("#plogin").classList.toggle("hide", has); $("#login").classList.add("hide"); $("#app").classList.toggle("hide", !has);
+  if (!has) { loginMode(false); return; }
+  try {
+    const me = await api("/admin/me"); ROLE = me.role; PANEL = !!me.panel; $("#who").textContent = `${me.email} · ${me.role}`;
+    if (me.must_change) { await forceChange(); return boot(); } // کد اولیه باید عوض شود
+    show(); startWatch();
+  } catch (e) { $("#pl_msg").textContent = "این حساب دسترسی ندارد یا نشست تمام شده است."; setPtok(null); await sb.auth.signOut(); $("#app").classList.add("hide"); $("#plogin").classList.remove("hide"); }
+}
+/** تغییر اجباری کد اولیه (تا انجام نشود هیچ بخشی باز نمی‌شود). */
+function forceChange() {
+  return new Promise((res) => {
+    const d = $("#sdlg"); d.oncancel = (e) => e.preventDefault();
+    d.innerHTML = `<h3>🔑 انتخاب کد مدیر اختصاصی</h3><p>کد اولیه فقط برای اولین ورود است. یک کد جدید (حداقل ۱۰ نویسه) انتخاب کنید؛ بعد از تغییر دوباره وارد می‌شوید.</p>
+      <div class="bar" style="flex-direction:column;align-items:stretch"><input id="fc_old" type="password" placeholder="کد فعلی" dir="ltr"><input id="fc_new" type="password" placeholder="کد جدید (۱۰ تا ۶۴ نویسه)" dir="ltr"><input id="fc_new2" type="password" placeholder="تکرار کد جدید" dir="ltr"></div>
+      <div id="fc_er" style="color:var(--bad);min-height:1.5em"></div><div class="bar"><button class="pri" id="fc_ok">ثبت</button></div>`;
+    $("#fc_ok").onclick = async () => {
+      if ($("#fc_new").value !== $("#fc_new2").value) { $("#fc_er").textContent = "تکرار کد یکسان نیست."; return; }
+      try { const j = await rawApi("/admin/panel/change-code", { old_code: $("#fc_old").value, new_code: $("#fc_new").value }); setPtok(j.token); d.oncancel = null; d.close(); res(); }
+      catch (e) { $("#fc_er").textContent = e.message === "bad_credentials" ? "کد فعلی اشتباه است." : e.message === "weak_code" ? "کد جدید باید ۱۰ تا ۶۴ نویسه و دست‌کم ۶ نویسه‌ی متفاوت باشد." : e.message === "same_code" ? "کد جدید باید با کد فعلی فرق کند." : e.message === "rate_limited" ? "تلاش بیش از حد؛ کمی بعد." : "خطا: " + e.message; }
+    };
+    d.showModal(); $("#fc_old").focus();
+  });
+}
+// ورود مرحله‌ی ۱: شماره (بدون هیچ تماس با سرور؛ وجود/نبود شماره فاش نمی‌شود) — مرحله‌ی ۲: کد مدیر
+$("#pl_next").onclick = () => { const p = $("#pl_phone").value.trim(); if (!/\d{10}/.test(p.replace(/[\u06F0-\u06F9\u0660-\u0669]/g, "0"))) { $("#pl_msg").textContent = "شماره را کامل وارد کنید."; return; } $("#pl_msg").textContent = ""; $("#pl1").classList.add("hide"); $("#pl2").classList.remove("hide"); $("#pl_who").textContent = p; $("#pl_code").focus(); };
+$("#pl_phone").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("#pl_next").click(); } };
+$("#pl_back").onclick = () => { $("#pl2").classList.add("hide"); $("#pl1").classList.remove("hide"); $("#pl_code").value = ""; $("#pl_msg").textContent = ""; };
+$("#plogin").onsubmit = async (e) => {
+  e.preventDefault(); const b = $("#pl_go"); b.disabled = true;
+  try {
+    const r = await fetch(API + "/admin/panel/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ phone: $("#pl_phone").value, code: $("#pl_code").value }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.token) { setPtok(j.token); $("#pl_code").value = ""; $("#pl_msg").textContent = ""; await boot(); }
+    else $("#pl_msg").textContent = j.error === "locked" ? `به‌خاطر تلاش‌های ناموفق، ${j.retry_min} دقیقه قفل است.` : j.error === "rate_limited" ? "تلاش بیش از حد؛ کمی بعد دوباره." : "شماره یا کد مدیر اشتباه است.";
+  } catch { $("#pl_msg").textContent = "ارتباط با سرور برقرار نشد."; }
+  b.disabled = false;
+};
+$("#to_email").onclick = (e) => { e.preventDefault(); loginMode(true); };
+$("#to_phone").onclick = (e) => { e.preventDefault(); loginMode(false); };
+$("#login").onsubmit = async (e) => { e.preventDefault(); const { error } = await sb.auth.signInWithPassword({ email: $("#em").value, password: $("#pw").value }); $("#msg").textContent = error ? "ایمیل یا رمز اشتباه است." : ""; boot(); };
+$("#out").onclick = async () => { setPtok(null); STEPTOK = null; await sb.auth.signOut(); boot(); };
+let AC, LAST_REV = null, WATCH = null;
+const soundOn = () => { try { return localStorage.getItem("king_sound") === "1"; } catch { return false; } };
+const TONES = { pay: [[660, 0, .14], [880, .16, .24]], big: [[660, 0, .12], [880, .14, .12], [1175, .28, .34]], alert: [[330, 0, .26], [330, .34, .26], [330, .68, .26]] };
+const beep = (kind = "pay") => { try { AC ??= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); for (const [f, at, d] of TONES[kind] ?? TONES.pay) { const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + at; o.type = kind === "alert" ? "square" : "sine"; o.frequency.value = f; o.connect(g); g.connect(AC.destination); g.gain.setValueAtTime(.22, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + d); o.start(t0); o.stop(t0 + d + .02); } } catch {} };
+const bigLimit = () => { try { return Number(localStorage.getItem("king_sound_big")) || 50000000; } catch { return 50000000; } };
+let SEEN = null;
+/** صدا برای پیامک‌های تازه: هشدار (نیازمند بررسی/مشکل) > مبلغ بزرگ > پرداخت تأییدشده. بار اول فقط وضعیت فعلی را یاد می‌گیرد. */
+function soundCheck(items) {
+  const ids = items.map((x) => x.id); if (SEEN === null) { SEEN = new Set(ids); return; }
+  const fresh = items.filter((x) => !SEEN.has(x.id)); ids.forEach((i) => SEEN.add(i)); if (SEEN.size > 500) SEEN = new Set(ids);
+  if (!soundOn() || !fresh.length) return;
+  const bad = fresh.find((x) => x.level === "bad" || x.status === "needs_review"), big = fresh.find((x) => x.status === "confirmed" && Number(x.parsed_amount) >= bigLimit()), pay = fresh.find((x) => x.status === "confirmed");
+  const kind = bad ? "alert" : big ? "big" : pay ? "pay" : null; if (!kind) return; beep(kind);
+  if ("Notification" in window && Notification.permission === "granted") { const x = bad ?? big ?? pay; new Notification("کینگ ولت پیامک", { body: bad ? "⚠️ پیامک نیازمند بررسی" : `✅ پرداخت تأیید شد${PRIV ? "" : " · " + moneyRaw(x.parsed_amount)}`, tag: "king-" + kind }); }
+}
+$("#priv").onclick = () => { PRIV = !PRIV; try { localStorage.setItem("king_priv", PRIV ? "1" : "0"); } catch {} paintPriv(); show(); };
+const paintPriv = () => { $("#priv").textContent = PRIV ? "🙈" : "👁"; $("#priv").classList.toggle("on", PRIV); };
+paintPriv();
+const paintSound = () => { $("#sound").textContent = soundOn() ? "🔔" : "🔕"; };
+$("#sound").onclick = () => { const on = !soundOn(); try { localStorage.setItem("king_sound", on ? "1" : "0"); } catch {} paintSound(); if (on) { beep("pay"); if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } };
+paintSound();
+function startWatch() { // هر ۱۵ ثانیه رادار را می‌خواند (حتی وقتی تب دیگری باز است) تا صدا و اعلان مرورگر برسد
+  if (WATCH) return;
+  WATCH = setInterval(async () => { if (!soundOn() || document.hidden === undefined) return; try { soundCheck((await api("/admin/radar")).items); } catch {} }, 15000);
+}
+let _eid = 0;
+const logoImg = (size) => `<img class="logo" width="${size}" height="${size}" alt="" src="data:image/jpeg;base64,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">`;
+document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = logoImg(Number(el.dataset.logo)); });
+const THEMES = [["night", "🌙 شب"], ["gold", "👑 طلایی"], ["dark", "🌙 تاریک"], ["light", "☀️ روشن"]], TCOL = { night: "#000000", gold: "#c9a227", dark: "#0b1220", light: "#2563eb" };
+const paintTheme = () => { const t = THEMES.find(([k]) => k === document.documentElement.dataset.theme) ?? THEMES[0]; $("#theme").textContent = t[1]; document.querySelector("meta[name=theme-color]").content = TCOL[t[0]]; };
+$("#theme").onclick = () => { const d = document.documentElement, i = THEMES.findIndex(([k]) => k === d.dataset.theme); d.dataset.theme = THEMES[(i + 1) % THEMES.length][0]; paintTheme(); try { localStorage.setItem("king_theme", d.dataset.theme); } catch {} };
+try { const t = localStorage.getItem("king_theme"); if (THEMES.some(([k]) => k === t)) document.documentElement.dataset.theme = t; } catch {}
+paintTheme();
+boot();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
