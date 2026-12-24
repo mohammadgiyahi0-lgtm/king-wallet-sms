@@ -9,9 +9,9 @@
 
 ## ⬇️ دانلود
 
-### [📦 برای دانلود کلیک کنید — king-wallet-sms.zip](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/releases/latest/download/king-wallet-sms.zip)
+### [📦 برای دانلود کلیک کنید (فایل ZIP)](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/archive/refs/heads/main.zip)
 
-بعد از دانلود، روی فایل زیپ راست‌کلیک کنید و **Extract All** (یا «استخراج») را بزنید. همه‌ی فایل‌ها داخل پوشه‌ی `king-wallet-sms` قرار می‌گیرند.
+بعد از دانلود، روی فایل زیپ راست‌کلیک کنید و **Extract All** (یا «استخراج») را بزنید. همه‌ی فایل‌ها داخل پوشه‌ی `king-wallet-sms-main` قرار می‌گیرند.
 
 ---
 
