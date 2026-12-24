@@ -1,7 +1,11 @@
 name: build-android
+# ساخت فایل نصبی اندروید (APK) و گذاشتن آن در صفحه‌ی دانلود (Release)
 on:
   workflow_dispatch:
-  push: { tags: ["v*"] }
+  push:
+    branches: [main]
+    paths: ["client_android/**", ".github/workflows/build-android.yml"]
+permissions: { contents: write }
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -10,15 +14,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - name: build (release if signing secrets set, else debug)
+      - name: build APK
         working-directory: client_android
-        env:
-          KS_KEYSTORE_B64: ${{ secrets.KS_KEYSTORE_B64 }}
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: upload APK to release
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          if [ -n "$KS_KEYSTORE_B64" ]; then
-            echo "$KS_KEYSTORE_B64" | base64 -d > release.jks
-            echo "::notice::signing secrets found; configure signingConfig in build.gradle.kts to use release.jks"
-          fi
-          ./gradlew assembleDebug
+          cp client_android/app/build/outputs/apk/debug/app-debug.apk king-wallet-sms.apk
+          gh release upload king-wallet-sms-1.0 king-wallet-sms.apk --clobber
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: client_android/app/build/outputs/apk/**/*.apk }
+        with: { name: apk, path: king-wallet-sms.apk }
