@@ -7,11 +7,19 @@
 >
 > **This software works ONLY with King Wallet bots. It does not work with any other bot or service.**
 
-## ⬇️ دانلود
+## ⬇️ دانلود و نصب روی گوشی
 
-### [📦 برای دانلود کلیک کنید (فایل ZIP)](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/archive/refs/heads/main.zip)
+### [📱 دانلود برنامه اندروید (king-wallet-sms.apk)](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/releases/latest/download/king-wallet-sms.apk)
 
-بعد از دانلود، روی فایل زیپ راست‌کلیک کنید و **Extract All** (یا «استخراج») را بزنید. همه‌ی فایل‌ها داخل پوشه‌ی `king-wallet-sms-main` قرار می‌گیرند.
+**نصب:**
+1. روی لینک بالا در گوشی بزنید تا فایل دانلود شود.
+2. فایل دانلودشده را باز کنید و **نصب (Install)** را بزنید.
+3. اگر گوشی پرسید، اجازه‌ی «نصب از منابع ناشناس» را برای همان مرورگر یا مدیر فایل بدهید.
+4. برنامه را باز کنید و کد فعال‌سازی ربات کینگ ولت را وارد کنید.
+
+> اگر گوشی هشدار Play Protect نشان داد، «جزئیات بیشتر» ← «نصب به هر حال» را بزنید. این هشدار برای برنامه‌هایی است که از Google Play نصب نمی‌شوند.
+
+<sub>فایل کد کامل (فقط برای برنامه‌نویس‌ها): [ZIP](https://github.com/mohammadgiyahi0-lgtm/king-wallet-sms/archive/refs/heads/main.zip)</sub>
 
 ---
 
